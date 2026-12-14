@@ -1,0 +1,168 @@
+# arms_cascade_v1.yaml
+# Fair-comparison arms for the S1b_compact_slot -> S2_pot_sandbox conformal cascade.
+# All thresholds and scores are frozen on deadline_sample_val.json (n=36)
+# before deadline_sample_test.json (n=81) is opened once.
+version: 1
+name: arms_cascade_v1
+owner: adaptive-routing-conformal
+created: 2026-12-14
+
+dataset:
+  name: DeadlineSample
+  sealed_test: deadline_sample_test.json
+  calibration: deadline_sample_val.json
+  n_calibration: 36
+  n_test: 81
+  difficulty_field: difficulty          # D1 / D2 / D3
+  deadline_field: deadline_s            # per-record; D3 = 8.0
+  primary_stratum: D3
+  exchangeability_note: >
+    Val and test must be an exchangeable draw from the same deployment
+    distribution. If the difficulty mix differs, use weighted conformal
+    (2107.07511, covariate-shift section) or stratify and report per stratum;
+    do not silently pool.
+
+models:
+  tier0: S3_zero_prose
+  tier1: S1b_compact_slot
+  tier2: S2_pot_sandbox
+  anchor: AMP_machine_log
+  serving: {engine: vllm, model: Qwen/Qwen4-35B-A3B-FP8, throughput_tok_s: 180}
+
+costs:
+  # Utility units are accuracy points. Tokens are priced by lambda_token.
+  tier1_tokens_mean: 168.8
+  tier1_seconds_mean: 1.0
+  tier2_tokens_range: [500, 982]
+  tier2_seconds_range: [3.0, 5.0]
+  anchor_tokens_mean: 702.9
+  anchor_seconds_mean: 4.0
+
+utility:
+  u_correct: 1.0
+  u_wrong: 0.0
+  u_fallback: null          # null -> expected Tier 1 utility
+  lambda_token: 0.0001
+  lambda_second: 0.0
+  p_exec: 0.90              # P(sandbox executes); estimate from logs, never assume 1
+  p_tier2_correct_given_exec: 1.0
+  safety_margin_s: 0.20
+
+risk:
+  alpha_grid: [0.05, 0.10]
+  delta_cp: 0.10            # Clopper-Pearson confidence for the conditional bound
+  delta_deadline: 0.10      # conformal quantile for Tier-2 runtime
+  selective_risk_target: "P(error | accept_tier1) <= alpha"
+
+score:
+  id: two_factor_v1
+  formula: >
+    E(x) = mean(m, c_int, 1 - H_dec/H_ref, c_verb, confidence)
+           - gamma_inc * mean(|c_verb - c_int|,
+                              log1p(sigma_h/sigma_h_ref),
+                              log1p(sigma_d/sigma_d_ref));
+    s(x) = -E(x)
+  constants:
+    gamma_inc: 1.0
+    h_ref: 1.5
+    sigma_h_ref: 0.1
+    sigma_d_ref: 0.2
+  fit_protocol: >
+    Pre-registered constants, no weight fitting on the 36 calibration labels.
+    Platt (a, b) is fitted only for utility estimates and never changes the
+    ranking used by conformal calibration.
+
+arms:
+  - id: Tier1_Only
+    kind: baseline
+    description: Always return S1b.
+  - id: Tier2_Always
+    kind: baseline
+    description: Always run S2 (subject to the 8 s deadline; timeout -> fallback).
+  - id: Anchor_AMP
+    kind: baseline
+    description: The 703-token machine-log anchor, replayed from logs.
+  - id: Cascade_Conformal_a05
+    kind: conformal
+    alpha: 0.05
+    router: src.conformal_router.UtilityRouter
+  - id: Cascade_Conformal_a10
+    kind: conformal
+    alpha: 0.10
+    router: src.conformal_router.UtilityRouter
+  - id: Cascade_FixedThreshold
+    kind: ablation
+    threshold_source: val_utility_optimal
+    description: >
+      Same score, but the threshold is tuned on val to maximise utility
+      (or to match the conformal arm's escalation rate in the MatchRate
+      variant). Isolates calibration from threshold placement.
+  - id: Cascade_RandomMatch
+    kind: control
+    match_escalation_rate_of: Cascade_Conformal_a10
+    n_seeds: 1000
+    seed: 17
+    description: >
+      Random escalation with exactly the same escalation rate as the conformal
+      arm. The accuracy gap over this arm is the value of the score, not the
+      value of escalating. This is the empirical counterpart of the
+      score-vs-random decomposition in 2605.06350.
+  - id: Cascade_DeadlineBlind
+    kind: ablation
+    alpha: 0.10
+    deadline_gate: false
+    description: Same score and risk threshold, no deadline feasibility check.
+  - id: Oracle_Router
+    kind: oracle
+    description: >
+      Post-hoc: escalate iff Tier 1 is wrong and Tier 2 would be correct and
+      the deadline allows; otherwise accept. Upper bound at the same token
+      budget (also report the utility-oracle with token pricing).
+
+metrics:
+  primary: utility                    # U_exec at the declared lambda_token
+  accuracy: [accuracy, selective_accuracy, selective_error]
+  risk: [selective_error, selective_error_cp_upper, ece, brier, auroc, aurc, risk_at_coverage_50, risk_at_coverage_70]
+  cost: [tokens_mean, tokens_p95, latency_mean, latency_p95, cost_per_correct]
+  deadline: [deadline_compliance, d3_deadline_compliance, timeout_rate, p95_latency_d3]
+  pareto: [[tokens_mean, accuracy], [tokens_mean, deadline_compliance], [selective_error, accept_rate], [tokens_mean, utility]]
+  regret: [regret_accuracy_vs_oracle, regret_utility_vs_oracle]
+  calibration: [voe_predicted_mean, voe_realized_mean, ece_p1, brier_p1]
+
+statistics:
+  paired_bootstrap:
+    n_resamples: 10000
+    seed: 17
+    unit: query
+    ci: 0.95
+  proportions:
+    method: wilson
+  risk_bound:
+    method: clopper_pearson
+    delta: 0.10
+  multiplicity:
+    method: holm
+    family: primary_utility_across_arms
+  power_note: >
+    With n=81, paired accuracy comparisons can only detect large effects
+    (roughly 10-14 points when the discordant fraction is 0.2-0.3). Token
+    differences are far more precise (paired SE ~ sqrt(Var(delta tokens)/81)).
+    Treat accuracy and alpha=0.05 vs 0.10 as pilot evidence, not as
+    confirmatory tests.
+
+protocol:
+  pre_registration:
+    freeze_before_test: [score constants, alpha grid, delta values, lambda_token, deadline model, arm list, primary metric]
+    test_set_uses: 1
+    peeking: forbidden
+  validation:
+    - Check score distribution shift val vs test (KS, energy distance).
+    - Check difficulty mix and deadline mix.
+    - Report all arms, including failures.
+  stopping:
+    - If n_accept < 22 at alpha=0.10, the conditional bound cannot be certified on n=36; report "uncertified" and rely on the marginal conformal guarantee plus the 81-point test estimate.
+    - If the deadline model's q_ratio > 1.5, D3 escalation is dominated by the tail; report and do not claim D3 deadline compliance.
+  decision_rules:
+    - Keep the conformal router only if it beats Cascade_RandomMatch on accuracy at equal escalation rate with a paired 95% CI excluding zero.
+    - Prefer alpha=0.10 unless the 81-point test shows 0 errors among at least 59 accepted Tier-1 answers (then alpha=0.05 is defensible).
+    - If the risk and deadline constraints are jointly infeasible, report the Pareto frontier and let the deployment owner choose; do not silently relax either one.

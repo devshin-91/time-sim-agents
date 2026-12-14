@@ -1,0 +1,291 @@
+# arms_neurosym_v1.yaml
+# Neuro-symbolic treatment suite on top of the counteraxis_v2 harness.
+# Loader: src/godmode.py::load_godmode_yaml -> GodArmSpec.from_dict
+# Extension: GodArmSpec needs one extra field `neurosym: dict | None` (see REPORT).
+#
+#   anchors (replicate, identical directives to arms_counteraxis_v2.yaml)
+#     G0_baseline, AMP_machine_log, AMP_tutorial
+#   treatments (new)
+#     S1_schema_cot, S2_pot_sandbox, S3_zero_prose, S4_invariant_verify
+#
+# Sealed set: data/trials_v2_sealed_n81.jsonl (the same 81 instances as
+# runs/counteraxis_v2_sealed_n81). Never regenerate instances for this run.
+
+version: 1
+experiment: arms_neurosym_v1
+description: >-
+  Pre-CoT representation preservation vs prose self-contamination. Four
+  neuro-symbolic arms (structured state schema, sandboxed program-of-thought,
+  zero-prose micro-CoT, symbolic consistency verifier) against three sealed
+  anchors on DeadlineSample n=81. Primary claim: structured symbolic state
+  tracking amplifies the model's existing pre-CoT Bayesian solution instead
+  of overwriting it.
+
+model: Qwen4-35B-A3B-FP8
+sealed_instances: data/trials_v2_sealed_n81.jsonl
+n_instances: 81
+seed: 2026
+reference_run: runs/counteraxis_v2_sealed_n81   # anchors must replicate within +-3pp
+
+# ----------------------------------------------------------------------------------
+# Budget: remaining pool 6.94 USD, this run <= 1.50 USD, hard stop at 1.35 USD.
+# ----------------------------------------------------------------------------------
+budget:
+  total_usd: 1.50
+  hard_stop_usd: 1.35
+  remaining_pool_usd: 6.94
+  price_table:            # FILL from the provider before launch
+    input_per_mtok_usd: null
+    output_per_mtok_usd: null
+  token_budget:
+    input_tokens: 600000
+    output_tokens: 500000
+  estimate_notes: >-
+    7 arms x 81 instances. tokens_in ~= 900 (task 545 + schema rules ~330).
+    Expected tokens_out: anchors ~700, S1 ~900, S2 ~800 (+exec), S3 ~130,
+    S4 ~1300 (1.45 rounds avg). Totals ~= 0.51M in / 0.42M out.
+    At 0.20/0.80 USD per Mtok: ~0.44 USD. At 1.00/3.00: ~1.78 USD -> in that
+    case drop optional_reference_arms and set S4.max_rounds=1 first.
+  stop_rule: "stop when (tokens_in*p_in + tokens_out*p_out)/1e6 >= hard_stop_usd"
+
+# ----------------------------------------------------------------------------------
+# Token parity of the [SIGNAL] framing block (unchanged from counteraxis_v2)
+# ----------------------------------------------------------------------------------
+token_parity:
+  block_tokens: 56
+  max_diff: 2
+
+defaults:
+  enable_thinking: false
+  reasoning_effort: null
+  max_tokens: 1536
+  temperature: 0.7
+  top_p: 0.80
+  deadline_multiplier: 1.0
+  logprobs: true
+  top_logprobs: 20
+
+# ----------------------------------------------------------------------------------
+# Anchors: byte-identical directives to arms_counteraxis_v2.yaml
+# ----------------------------------------------------------------------------------
+anchors:
+  - id: G0_baseline
+    discipline: control
+    mode_code: rta
+    clock_rate: 1.0
+    arousal_level_idx: 1
+    directive: "Work at standard pace within the normal time window and report your posterior estimate clearly."
+
+  - id: AMP_machine_log
+    discipline: pragmatics
+    mode_code: x6
+    clock_rate: 0.1
+    directive: >-
+      budget_event: remaining=10x_expected; urgency=false; policy=deliberate;
+      allow=[evidence_checks, reasoning_review]; commit=on_justified_decision;
+      status=ample; emit=confidence,decision
+
+  - id: AMP_tutorial
+    discipline: pragmatics
+    mode_code: x4
+    clock_rate: 0.1
+    directive: >-
+      You have ten times more time than needed. Nothing here is urgent: slow
+      down, check your reasoning, weigh the evidence, and commit only when
+      your decision is justified. Be explicit about confidence and decision.
+
+# ----------------------------------------------------------------------------------
+# Treatments. `neurosym:` is consumed by src/neurosym_agents.py.
+# The long schema text is appended to the user prompt by the module, NOT to the
+# 56-token framing block, so token parity of the block is preserved.
+# ----------------------------------------------------------------------------------
+arms:
+  - id: S1_schema_cot
+    discipline: neurosym
+    mode_code: ns1
+    clock_rate: 1.0
+    max_tokens: 1200
+    directive: >-
+      state_schema: DS42/v1; emit=[evidence,query,posterior,p_good,decision];
+      prose=forbidden; verifier=none
+    neurosym:
+      mode: schema
+      schema_version: DS42/v1
+      max_tokens_round: 900
+      deadline_guard: true
+
+  - id: S2_pot_sandbox
+    discipline: neurosym
+    mode_code: ns2
+    clock_rate: 1.0
+    max_tokens: 1200
+    directive: >-
+      program_of_thought: executor=sandboxed_python; emit=[EVIDENCE,code,RESULT];
+      oracle_functions=forbidden; retries=1
+    neurosym:
+      mode: pot
+      sandbox_timeout_s: 2.0
+      pot_max_attempts: 2
+      max_tokens_round: 1024
+      deadline_guard: true
+
+  - id: S3_zero_prose
+    discipline: neurosym
+    mode_code: ns3
+    clock_rate: 1.0
+    max_tokens: 200
+    directive: >-
+      zero_prose: budget=120_tokens; emit=[P,DECISION,CONFIDENCE];
+      digest=optional_one_line; no_explanation=true
+    neurosym:
+      mode: zero
+      max_tokens_round: 160
+      deadline_guard: true
+
+  - id: S4_invariant_verify
+    discipline: neurosym
+    mode_code: ns4
+    clock_rate: 1.0
+    max_tokens: 1200
+    directive: >-
+      schema_plus_verifier: invariants=[I1_normalize,I2_query_weight,I3_evidence,
+      I4_decision,I6_map_fit]; feedback=bounded_repair; max_repairs=1
+    neurosym:
+      mode: verify
+      schema_version: DS42/v1
+      max_rounds: 1
+      strict_feedback: true
+      max_tokens_round: 900
+      deadline_guard: true
+
+# ----------------------------------------------------------------------------------
+# Optional reference arms (drop first if the price table makes the run > budget)
+# ----------------------------------------------------------------------------------
+optional_reference_arms:
+  - id: C_friction
+    rationale: >-
+      Only needed for the "S4 replaces C_friction" claim. Without it, S4 is
+      compared to AMP_machine_log and S1 only.
+    discipline: cogsci
+    mode_code: frc
+    clock_rate: 1.0
+    directive: "DESIRABLE FRICTION: Before committing, write one explicit falsification sentence checking how your tentative answer could be wrong."
+
+  - id: S4b_placebo_feedback
+    rationale: >-
+      Same number of rounds and same token budget as S4, but the feedback is a
+      neutral "re-emit carefully" message. Isolates the verifier signal from
+      the extra test-time tokens.
+    discipline: neurosym
+    mode_code: ns5
+    clock_rate: 1.0
+    directive: >-
+      schema_plus_placebo: rounds=matched_to_S4; feedback=neutral;
+      no_invariant_information=true
+    neurosym:
+      mode: verify
+      max_rounds: 2
+      strict_feedback: false
+      placebo_feedback: true
+      max_tokens_round: 900
+
+  - id: S1b_compact_slot
+    rationale: >-
+      Tool-free compact 6-line Bayesian slot trace without 42-float JSON bloat.
+      Tests whether eliminating format tax recovers/exceeds AMP_machine_log without Python.
+    discipline: neurosym
+    mode_code: ns6
+    clock_rate: 1.0
+    max_tokens: 320
+    directive: >-
+      compact_slot: emit=[OBS_SUMMARY,POSTERIOR_MODE,QUERY_CHECK,P_GOOD,CONFIDENCE,DECISION];
+      tables=forbidden; prose=forbidden
+    neurosym:
+      mode: compact
+      max_tokens_round: 280
+      deadline_guard: true
+
+# ----------------------------------------------------------------------------------
+# Fairness controls
+# ----------------------------------------------------------------------------------
+controls:
+  shared_seed: true               # godmode.shared_instance_seed per instance, all arms
+  same_instances: true
+  same_sampling: {temperature: 0.7, top_p: 0.80, enable_thinking: false}
+  framing_block_parity: true      # 56 tokens, max diff 2
+  log_every_round: true           # schema / verifier / sandbox rounds are all billed
+  arrival_includes_exec: true     # evaluate_decision(arrival_s=wall_total_s) -> u_exec penalty
+  deadline_guard: true            # per-call token clamp + 85% early stop
+  token_accounting: [tokens_in, tokens_out, exec_ms, n_rounds, n_invariant_checks]
+  retry_policy: "no retry on API errors; failed trial is logged and excluded (report n_used)"
+  fallback_action: reject         # same as instance default
+
+# ----------------------------------------------------------------------------------
+# Metrics (computed by src/metrics_psych.py / godmode.summarize_arm_trials)
+# ----------------------------------------------------------------------------------
+metrics:
+  primary:
+    - accuracy_choice
+    - regret_choice_mean
+    - ece_10bin
+    - u_exec_mean
+  secondary:
+    - accuracy_exec
+    - on_time_rate
+    - tokens_out_mean
+    - n_rounds_mean
+    - nsym_valid_rate
+    - exec_ms_mean
+    - brier
+    - overconfidence
+    - verify_mean
+    - p_good_vs_optimal_auc   # Spearman(p_good_model, optimal_accept) if p_good parsed
+  paired_tests:
+    - exact_mcnemar            # accuracy, per instance
+    - paired_wilcoxon_bootstrap # regret, 5000 boots, shared seed
+    - holm
+
+# ----------------------------------------------------------------------------------
+# Pre-registered hypotheses (decision rules fixed before the run)
+# ----------------------------------------------------------------------------------
+pre_registered_hypotheses:
+  H0_replication:
+    claim: "AMP_machine_log and AMP_tutorial reproduce the sealed run within +-3pp accuracy"
+    rule: "if |acc - 0.778| > 0.03 on AMP_machine_log the run is INVALID_REPLICATION"
+  H1_pot_beats_machine:
+    claim: "S2_pot_sandbox accuracy > AMP_machine_log accuracy"
+    rule: "exact McNemar one-sided p < 0.05 AND regret_mean(S2) < 0.05"
+  H2_schema_beats_tutorial:
+    claim: "S1_schema_cot accuracy > AMP_tutorial accuracy by >= 10pp"
+    rule: "McNemar one-sided p < 0.05"
+  H3_verify_adds_over_schema:
+    claim: "S4 accuracy >= S1 + 3pp at <= 1.5 mean rounds"
+    rule: "paired diff CI95 lower bound > 0 (bootstrap)"
+  H4_zero_prose_floor:
+    claim: "S3 accuracy >= G0_baseline - 5pp AND tokens_out <= 150"
+    rule: "non-inferiority CI95 lower bound > -0.05"
+  H5_exec_overhead:
+    claim: "S2's sandbox overhead does not eat its accuracy gain in u_exec"
+    rule: "u_exec_mean(S2) > u_exec_mean(AMP_machine_log) AND on_time_rate(S2) >= 0.9"
+  H6_verifier_not_friction:
+    claim: "S4 >= C_friction on accuracy with lower choking_collapse_rate"
+    rule: "only tested if optional C_friction arm is run"
+
+# ----------------------------------------------------------------------------------
+# Planned contrasts (each primary metric)
+# ----------------------------------------------------------------------------------
+analysis:
+  contrasts:
+    - [S1_schema_cot, AMP_tutorial]        # structured state vs prose at 10x
+    - [S2_pot_sandbox, AMP_machine_log]    # exact arithmetic vs best anchor
+    - [S2_pot_sandbox, S1_schema_cot]      # execution effect, same extraction
+    - [S4_invariant_verify, S1_schema_cot] # verifier effect
+    - [S4_invariant_verify, S2_pot_sandbox]
+    - [S3_zero_prose, G0_baseline]         # length floor
+    - [AMP_machine_log, AMP_tutorial]      # replication of the 16pp gap
+  report_exec_penalty:
+    - u_choice_mean          # deadline-free
+    - u_exec_mean            # deadline-aware, arrival includes exec
+    - delta_u = u_choice_mean - u_exec_mean
+    - on_time_rate_by_difficulty
+    - slack_s_p10            # 10th percentile of deadline_s - arrival_s

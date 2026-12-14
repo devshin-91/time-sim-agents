@@ -1,0 +1,60 @@
+version: 1
+created_date: "2026-12-08"
+primary_endpoint: executed_utility
+secondary:
+  - anytime_index
+  - score_at_W
+  - accuracy
+  - tokens_used
+  - latent_failure_rate
+  - staleness_s
+
+hypotheses:
+  H1:
+    track: A
+    contrast: "A2_sim10_guided > A0_online"
+    metric: executed_utility
+    direction: ">"
+    alpha: 0.00625
+  H2:
+    track: A
+    contrast: "A2_sim10_guided > A3_sim10_random"
+    metric: executed_utility
+    direction: ">"
+    alpha: 0.00625
+  H3:
+    track: A
+    contrast: "A2_sim10_guided > A4_sim10_faultywm"
+    metric: executed_utility
+    direction: ">"
+    alpha: 0.00625
+  H4:
+    track: B
+    contrast: "B3_clock_10x_tight < B1_clock_1x"
+    metric: verify_count
+    direction: "<"
+    alpha: 0.00625
+  H5:
+    track: B
+    contrast: "B2_clock_10x_ample != B4_objective_10x"
+    metric: executed_utility
+    direction: "!="
+    alpha: 0.00625
+
+scoring_constants:
+  w_o: 1.0
+  c_exp: 0.5
+  c_burn: 1.0
+  c_t: 0.001
+
+exclusions:
+  - manipulation_failed
+  - tpot_drift_gt_10pct
+  - server_error
+  - wall_active_ratio_lt_0.95
+
+stopping: fixed_n
+pilot_episodes: 30
+bootstrap_resamples: 10000
+correction: holm_bonferroni
+analysis_code_commit: "UNCOMMITTED_SET_BEFORE_RUN"

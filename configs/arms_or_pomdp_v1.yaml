@@ -1,0 +1,95 @@
+version: 1
+benchmark: DilatedKitchen-v2
+preregistration: true
+
+seeds:
+  dev:  [0, 29]
+  test: [1000, 1099]        # sealed; never used for tuning
+
+environment:
+  horizon_s: 120
+  dt_s: 0.25
+  stove_capacity: 1
+  board_capacity: 1
+  agent_capacity: 1
+  inventory_slots: 2
+  speed_support: [0.7, 1.4]
+  difficulty_ladder: [L0, L1, L2, L3, L4]
+  factors:                   # L1 adds a; L2 adds b; L3 adds c; L4 adds d
+    value_deadline_conflict:      {off: 0, on: 1}
+    stochastic_arrivals_preempt:  {off: 0, on: 1}
+    partial_observability_voi:    {off: 0, on: 1}
+    multi_resource_coupling:      {off: 0, on: 1}
+
+arms:
+  - id: RuleOnly_EDF_CBF
+    planner: edf
+    llm: none
+    shield: chance_cbf
+  - id: OR_Whittle_Rollout_NoLLM
+    planner: whittle_rollout_10x
+    llm: none
+    shield: chance_cbf
+  - id: A10_LLM_Hybrid
+    planner: whittle_rollout_10x
+    llm: real
+    shield: chance_cbf
+  - id: ShuffledLLM_Hybrid
+    planner: whittle_rollout_10x
+    llm: shuffled           # same token count, same latency, destroyed semantics
+    shield: chance_cbf
+  - id: Oracle_Clairvoyant
+    planner: offline_optimal
+    llm: oracle             # full hidden state and future
+    shield: chance_cbf
+
+nested_controls:
+  - OracleSemantics_NoLLM
+  - OR_Whittle_NoRollout
+  - NullLLM_Hybrid
+
+controls:
+  same_action_set: true
+  same_shield: true
+  same_observation_stream: true
+  llm_model: Qwen/Qwen4-35B-A3B-FP8
+  llm_temperature: 0
+  llm_max_output_tokens: 128
+  llm_timeout_ms: 700
+  llm_token_budget_equal: true
+  latency_injection_for_shuffled: true
+  no_test_time_tuning: true
+  hidden_test_instances: true
+
+metrics:
+  primary: u_exec
+  secondary:
+    - served_value_ratio
+    - served_count
+    - burn_count
+    - allergen_violations
+    - vip_service_rate
+    - preemption_count
+    - llm_calls
+    - wall_ms
+
+statistics:
+  unit: paired_episode
+  primary_population: L4_semantic
+  negative_control_population: L3_no_semantics
+  test: wilcoxon_signed_rank
+  effect_ci: bootstrap_paired_95
+  correction: holm
+  alpha: 0.05
+  power: 0.80
+  min_effect: 0.10
+  n_per_cell: 100
+  contrasts:
+    - A10_LLM_Hybrid_vs_OR_Whittle_Rollout_NoLLM
+    - A10_LLM_Hybrid_vs_ShuffledLLM_Hybrid
+    - OR_Whittle_Rollout_NoLLM_vs_RuleOnly_EDF_CBF
+    - ShuffledLLM_Hybrid_vs_OR_Whittle_Rollout_NoLLM
+
+oracle_validity:
+  require_mean_dominance: true
+  report_optimality_gap_bound: true

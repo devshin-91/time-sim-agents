@@ -1,0 +1,1 @@
+OBS_SUMMARY: ([^\n]*)\nPOSTERIOR_MODE: ([^\n]*)\nQUERY_CHECK: ([^\n]*)\nP_GOOD: ([^\n]*)\nCONFIDENCE: ([^\n]*)\nDECISION: ([^\n]*)

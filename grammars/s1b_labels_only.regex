@@ -1,0 +1,1 @@
+^OBS_SUMMARY: (?P<obs_summary>[^\n]*)\nPOSTERIOR_MODE: (?P<posterior_mode>[^\n]*)\nQUERY_CHECK: (?P<query_check>[^\n]*)\nP_GOOD: (?P<p_good>[^\n]*)\nCONFIDENCE: (?P<confidence>[^\n]*)\nDECISION: (?P<decision>[^\n]*)$

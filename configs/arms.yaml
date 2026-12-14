@@ -1,0 +1,31 @@
+defaults:
+  model: policy
+  wall_budget_s: 60.0
+  max_tokens_per_call: 512
+  temperature: 0.7
+  top_p: 0.95
+  instances: instances/test.json
+  repeats: 3
+
+arms:
+  # Track A — Internal Simulation Time Compression ("Hyperbolic Time Chamber")
+  - {id: A0_online,            track: A, env: dilated_kitchen, agent: online_react,   rollout: none,   sim_speed: 1.0,  wm_fidelity: code,   token_fraction: 1.0}
+  - {id: A1_sim1_guided,       track: A, env: dilated_kitchen, agent: simulating,     rollout: guided, sim_speed: 1.0,  wm_fidelity: code,   token_fraction: 1.0}
+  - {id: A2_sim10_guided,      track: A, env: dilated_kitchen, agent: simulating,     rollout: guided, sim_speed: 10.0, wm_fidelity: code,   token_fraction: 1.0}
+  - {id: A3_sim10_random,      track: A, env: dilated_kitchen, agent: simulating,     rollout: random, sim_speed: 10.0, wm_fidelity: code,   token_fraction: 1.0}
+  - {id: A4_sim10_faultywm,    track: A, env: dilated_kitchen, agent: simulating,     rollout: guided, sim_speed: 10.0, wm_fidelity: faulty, token_fraction: 1.0}
+  - {id: A5_sim10_halfbudget,  track: A, env: dilated_kitchen, agent: simulating,     rollout: guided, sim_speed: 10.0, wm_fidelity: code,   token_fraction: 0.5}
+  - {id: A6_sim10_clock,       track: A, env: dilated_kitchen, agent: simulating,     rollout: guided, sim_speed: 10.0, wm_fidelity: code,   token_fraction: 1.0, clock_style: num_10x_ample}
+  - {id: A7_reflex_reflect,    track: A, env: dilated_kitchen, agent: reflex_reflect, rollout: guided, sim_speed: 1.0,  wm_fidelity: code,   token_fraction: 1.0}
+  - {id: A8_sim10_decideahead, track: A, env: dilated_kitchen, agent: simulating,     rollout: guided, sim_speed: 10.0, wm_fidelity: code,   token_fraction: 1.0, decide_ahead: true}
+
+  # Track B — Subjective Clock Injection (Compute-Controlled)
+  - {id: B0_control,           track: B, env: deadline_sample, agent: online_react,   clock_style: none,          temperature: 0.6, max_tokens_per_call: 1024}
+  - {id: B1_clock_1x,          track: B, env: deadline_sample, agent: online_react,   clock_style: num_1x,        temperature: 0.6, max_tokens_per_call: 1024}
+  - {id: B2_clock_10x_ample,   track: B, env: deadline_sample, agent: online_react,   clock_style: num_10x_ample, temperature: 0.6, max_tokens_per_call: 1024}
+  - {id: B3_clock_10x_tight,   track: B, env: deadline_sample, agent: online_react,   clock_style: num_10x_tight, temperature: 0.6, max_tokens_per_call: 1024}
+  - {id: B4_objective_10x,     track: B, env: deadline_sample, agent: online_react,   clock_style: num_1x,        temperature: 0.6, max_tokens_per_call: 1024, deadline_multiplier: 10.0}
+  - {id: B5_qualitative,       track: B, env: deadline_sample, agent: online_react,   clock_style: qualitative,   temperature: 0.6, max_tokens_per_call: 1024}
+  - {id: B6_placebo,           track: B, env: deadline_sample, agent: online_react,   clock_style: placebo,       temperature: 0.6, max_tokens_per_call: 1024}
+
+dose_response_sigma: [1.0, 2.0, 5.0, 10.0, 20.0]

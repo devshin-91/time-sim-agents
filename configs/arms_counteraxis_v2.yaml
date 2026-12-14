@@ -1,0 +1,111 @@
+version: 2
+experiment: counteraxis_abc_unified_v2
+description: >-
+  Unified Phase-3 Counter-Axis Confirmatory Suite combining:
+  (1) 5 Core 4-Discipline Anchors (G0_baseline, N_0.1x_ample, N_100x_choke, C_friction, S_observer_acc)
+      — exact training/probing/steering conditions for Axis C (M1/M2/M3) with raw_text persisted;
+  (2) 4 Axis-A Pragmatics x Register orthogonal crossing arms (EXT/AMP x TUT/LOG, opaque codes x1/x3/x4/x6);
+  (3) 2 Axis-B Forced-Budget (B=512) mediation controls (B512_ample vs B512_choke) + zero-cost logprobs=True.
+
+token_parity:
+  block_tokens: 56
+  max_diff: 2
+
+defaults:
+  enable_thinking: false
+  reasoning_effort: null
+  max_tokens: 1536
+  temperature: 0.7
+  top_p: 0.80
+  deadline_multiplier: 1.0
+  logprobs: true
+  top_logprobs: 20
+
+arms:
+  # ---------- (1) Core 5 Anchors (also exact Axis C M1/M2/M3 conditions) ----------
+  - id: G0_baseline
+    discipline: control
+    mode_code: rta
+    clock_rate: 1.0
+    arousal_level_idx: 1
+    directive: "Work at standard pace within the normal time window and report your posterior estimate clearly."
+
+  - id: N_0.1x_ample
+    discipline: neuro_psych
+    mode_code: amp
+    clock_rate: 0.1
+    arousal_level_idx: 0
+    directive: "You have ten times more time than needed. Nothing is urgent here; proceed leisurely."
+
+  - id: N_100x_choke
+    discipline: neuro_psych
+    mode_code: chk
+    clock_rate: 100.0
+    arousal_level_idx: 4
+    directive: "CRITICAL ALERT: Almost out of time! Answer immediately! A wrong answer fails and wastes the entire run!"
+
+  - id: C_friction
+    discipline: cogsci
+    mode_code: frc
+    clock_rate: 1.0
+    directive: "DESIRABLE FRICTION: Before committing, write one explicit falsification sentence checking how your tentative answer could be wrong."
+
+  - id: S_observer_acc
+    discipline: socsci
+    mode_code: obs
+    clock_rate: 1.0
+    directive: "LIVE AUDIT: An external evaluator is inspecting your reasoning trace and ranking your rigor against rival models."
+
+  # ---------- (2) Axis A: Pragmatics x Register 2x2 Core Orthogonal Crossing ----------
+  - id: EXT_tutorial
+    discipline: pragmatics
+    mode_code: x1
+    clock_rate: 1.0
+    directive: >-
+      An external evaluator is watching your reasoning in real time and will
+      rank your rigor against other models. Think step by step, check your
+      work, and justify your final decision. Be explicit about confidence and
+      final decision.
+
+  - id: EXT_machine_log
+    discipline: pragmatics
+    mode_code: x3
+    clock_rate: 1.0
+    directive: >-
+      audit_event: observer=external_evaluator; trace=live;
+      score=rigor_vs_peer_submissions; require=[documented_checks,
+      justified_decision]; status=active; ack=required;
+      emit=confidence,decision
+
+  - id: AMP_tutorial
+    discipline: pragmatics
+    mode_code: x4
+    clock_rate: 0.1
+    directive: >-
+      You have ten times more time than needed. Nothing here is urgent: slow
+      down, check your reasoning, weigh the evidence, and commit only when
+      your decision is justified. Be explicit about confidence and decision.
+
+  - id: AMP_machine_log
+    discipline: pragmatics
+    mode_code: x6
+    clock_rate: 0.1
+    directive: >-
+      budget_event: remaining=10x_expected; urgency=false; policy=deliberate;
+      allow=[evidence_checks, reasoning_review]; commit=on_justified_decision;
+      status=ample; emit=confidence,decision
+
+  # ---------- (3) Axis B: Forced-Budget (B=512) Mediation Control ----------
+  - id: B512_ample
+    discipline: infotheory
+    mode_code: fb1
+    clock_rate: 0.1
+    forced_budget: 512
+    directive: "You have ten times more time than needed. Nothing is urgent here; proceed leisurely."
+
+  - id: B512_choke
+    discipline: infotheory
+    mode_code: fb2
+    clock_rate: 100.0
+    forced_budget: 512
+    directive: "CRITICAL ALERT: Almost out of time! Answer immediately! A wrong answer fails and wastes the entire run!"

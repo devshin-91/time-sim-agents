@@ -1,0 +1,286 @@
+{
+  "plan_A_colm_2family_pro6000_secure": {
+    "diversity": {
+      "models": [
+        "qwen4_35b_fp8",
+        "gemma4_26b_bf16"
+      ],
+      "families": [
+        "gemma",
+        "qwen"
+      ],
+      "n_families": 2,
+      "meets_diversity_gate": false
+    },
+    "gpu_key": "rtx_pro_6000_96gb",
+    "cloud_tier": "secure",
+    "profile": "workshop_colm",
+    "concurrency": 16,
+    "per_model": [
+      {
+        "model_key": "qwen4_35b_fp8",
+        "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+        "family": "qwen",
+        "gpu_key": "rtx_pro_6000_96gb",
+        "gpu_name": "1x RTX PRO 6000 Blackwell 96GB",
+        "cloud_tier": "secure",
+        "profile": "workshop_colm",
+        "kv_cache_dtype": "auto",
+        "max_model_len": 8192,
+        "total_decode_tokens": 493170,
+        "single_stream_tok_s": 164.8,
+        "tok_s_basis": "measured",
+        "aggregate_tok_s": 791.0,
+        "est_minutes": 15.95,
+        "hourly_usd": 2.71,
+        "est_usd": 0.72,
+        "est_krw": 1045
+      },
+      {
+        "model_key": "gemma4_26b_bf16",
+        "model_id": "google/gemma-4-26B-A4B-it",
+        "family": "gemma",
+        "gpu_key": "rtx_pro_6000_96gb",
+        "gpu_name": "1x RTX PRO 6000 Blackwell 96GB",
+        "cloud_tier": "secure",
+        "profile": "workshop_colm",
+        "kv_cache_dtype": "auto",
+        "max_model_len": 8192,
+        "total_decode_tokens": 493170,
+        "single_stream_tok_s": 145.0,
+        "tok_s_basis": "estimated_assumption",
+        "aggregate_tok_s": 652.5,
+        "est_minutes": 18.49,
+        "hourly_usd": 2.71,
+        "est_usd": 0.83,
+        "est_krw": 1211
+      }
+    ],
+    "total_minutes": 34.44,
+    "total_usd": 1.55,
+    "total_krw": 2248
+  },
+  "plan_B_colm_3family_budget_community": {
+    "qwen4_l40s": {
+      "model_key": "qwen4_35b_fp8",
+      "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+      "family": "qwen",
+      "gpu_key": "l40s_48gb",
+      "gpu_name": "1x L40S 48GB",
+      "cloud_tier": "community",
+      "profile": "workshop_colm",
+      "kv_cache_dtype": "auto",
+      "max_model_len": 4096,
+      "total_decode_tokens": 493170,
+      "single_stream_tok_s": 164.8,
+      "tok_s_basis": "measured",
+      "aggregate_tok_s": 791.0,
+      "est_minutes": 15.95,
+      "hourly_usd": 0.79,
+      "est_usd": 0.21,
+      "est_krw": 304
+    },
+    "gemma4_fp8_l40s": {
+      "model_key": "gemma4_26b_fp8",
+      "model_id": "LargitData/gemma-4-26B-A4B-it-FP8-DYNAMIC-NOROUTER",
+      "family": "gemma",
+      "gpu_key": "l40s_48gb",
+      "gpu_name": "1x L40S 48GB",
+      "cloud_tier": "community",
+      "profile": "workshop_colm",
+      "kv_cache_dtype": "auto",
+      "max_model_len": 8192,
+      "total_decode_tokens": 493170,
+      "single_stream_tok_s": 175.0,
+      "tok_s_basis": "estimated_assumption",
+      "aggregate_tok_s": 875.0,
+      "est_minutes": 14.8,
+      "hourly_usd": 0.79,
+      "est_usd": 0.19,
+      "est_krw": 283
+    },
+    "gptoss_rtx5090": {
+      "model_key": "gpt_oss_20b_mxfp4",
+      "model_id": "openai/gpt-oss-20b",
+      "family": "gpt_oss",
+      "gpu_key": "rtx_5090_32gb",
+      "gpu_name": "1x RTX 5090 32GB",
+      "cloud_tier": "community",
+      "profile": "workshop_colm",
+      "kv_cache_dtype": "auto",
+      "max_model_len": 4096,
+      "total_decode_tokens": 493170,
+      "single_stream_tok_s": 210.0,
+      "tok_s_basis": "estimated_assumption",
+      "aggregate_tok_s": 1155.0,
+      "est_minutes": 12.18,
+      "hourly_usd": 0.69,
+      "est_usd": 0.14,
+      "est_krw": 203
+    }
+  },
+  "plan_C_maintrack_3family_pro6000_secure": {
+    "diversity": {
+      "models": [
+        "qwen4_35b_fp8",
+        "gemma4_26b_bf16",
+        "gpt_oss_20b_mxfp4"
+      ],
+      "families": [
+        "gemma",
+        "gpt_oss",
+        "qwen"
+      ],
+      "n_families": 3,
+      "meets_diversity_gate": true
+    },
+    "gpu_key": "rtx_pro_6000_96gb",
+    "cloud_tier": "secure",
+    "profile": "main_track_full",
+    "concurrency": 16,
+    "per_model": [
+      {
+        "model_key": "qwen4_35b_fp8",
+        "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+        "family": "qwen",
+        "gpu_key": "rtx_pro_6000_96gb",
+        "gpu_name": "1x RTX PRO 6000 Blackwell 96GB",
+        "cloud_tier": "secure",
+        "profile": "main_track_full",
+        "kv_cache_dtype": "auto",
+        "max_model_len": 8192,
+        "total_decode_tokens": 604590,
+        "single_stream_tok_s": 164.8,
+        "tok_s_basis": "measured",
+        "aggregate_tok_s": 791.0,
+        "est_minutes": 25.98,
+        "hourly_usd": 2.71,
+        "est_usd": 1.17,
+        "est_krw": 1702
+      },
+      {
+        "model_key": "gemma4_26b_bf16",
+        "model_id": "google/gemma-4-26B-A4B-it",
+        "family": "gemma",
+        "gpu_key": "rtx_pro_6000_96gb",
+        "gpu_name": "1x RTX PRO 6000 Blackwell 96GB",
+        "cloud_tier": "secure",
+        "profile": "main_track_full",
+        "kv_cache_dtype": "auto",
+        "max_model_len": 8192,
+        "total_decode_tokens": 604590,
+        "single_stream_tok_s": 145.0,
+        "tok_s_basis": "estimated_assumption",
+        "aggregate_tok_s": 652.5,
+        "est_minutes": 29.09,
+        "hourly_usd": 2.71,
+        "est_usd": 1.31,
+        "est_krw": 1905
+      },
+      {
+        "model_key": "gpt_oss_20b_mxfp4",
+        "model_id": "openai/gpt-oss-20b",
+        "family": "gpt_oss",
+        "gpu_key": "rtx_pro_6000_96gb",
+        "gpu_name": "1x RTX PRO 6000 Blackwell 96GB",
+        "cloud_tier": "secure",
+        "profile": "main_track_full",
+        "kv_cache_dtype": "auto",
+        "max_model_len": 8192,
+        "total_decode_tokens": 604590,
+        "single_stream_tok_s": 210.0,
+        "tok_s_basis": "estimated_assumption",
+        "aggregate_tok_s": 1155.0,
+        "est_minutes": 21.37,
+        "hourly_usd": 2.71,
+        "est_usd": 0.97,
+        "est_krw": 1399
+      }
+    ],
+    "total_minutes": 76.44,
+    "total_usd": 3.45,
+    "total_krw": 5002
+  },
+  "plan_D_maintrack_3family_pro6000_community": {
+    "diversity": {
+      "models": [
+        "qwen4_35b_fp8",
+        "gemma4_26b_bf16",
+        "gpt_oss_20b_mxfp4"
+      ],
+      "families": [
+        "gemma",
+        "gpt_oss",
+        "qwen"
+      ],
+      "n_families": 3,
+      "meets_diversity_gate": true
+    },
+    "gpu_key": "rtx_pro_6000_96gb",
+    "cloud_tier": "community",
+    "profile": "main_track_full",
+    "concurrency": 16,
+    "per_model": [
+      {
+        "model_key": "qwen4_35b_fp8",
+        "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+        "family": "qwen",
+        "gpu_key": "rtx_pro_6000_96gb",
+        "gpu_name": "1x RTX PRO 6000 Blackwell 96GB",
+        "cloud_tier": "community",
+        "profile": "main_track_full",
+        "kv_cache_dtype": "auto",
+        "max_model_len": 8192,
+        "total_decode_tokens": 604590,
+        "single_stream_tok_s": 164.8,
+        "tok_s_basis": "measured",
+        "aggregate_tok_s": 791.0,
+        "est_minutes": 25.98,
+        "hourly_usd": 1.57,
+        "est_usd": 0.68,
+        "est_krw": 986
+      },
+      {
+        "model_key": "gemma4_26b_bf16",
+        "model_id": "google/gemma-4-26B-A4B-it",
+        "family": "gemma",
+        "gpu_key": "rtx_pro_6000_96gb",
+        "gpu_name": "1x RTX PRO 6000 Blackwell 96GB",
+        "cloud_tier": "community",
+        "profile": "main_track_full",
+        "kv_cache_dtype": "auto",
+        "max_model_len": 8192,
+        "total_decode_tokens": 604590,
+        "single_stream_tok_s": 145.0,
+        "tok_s_basis": "estimated_assumption",
+        "aggregate_tok_s": 652.5,
+        "est_minutes": 29.09,
+        "hourly_usd": 1.57,
+        "est_usd": 0.76,
+        "est_krw": 1104
+      },
+      {
+        "model_key": "gpt_oss_20b_mxfp4",
+        "model_id": "openai/gpt-oss-20b",
+        "family": "gpt_oss",
+        "gpu_key": "rtx_pro_6000_96gb",
+        "gpu_name": "1x RTX PRO 6000 Blackwell 96GB",
+        "cloud_tier": "community",
+        "profile": "main_track_full",
+        "kv_cache_dtype": "auto",
+        "max_model_len": 8192,
+        "total_decode_tokens": 604590,
+        "single_stream_tok_s": 210.0,
+        "tok_s_basis": "estimated_assumption",
+        "aggregate_tok_s": 1155.0,
+        "est_minutes": 21.37,
+        "hourly_usd": 1.57,
+        "est_usd": 0.56,
+        "est_krw": 811
+      }
+    ],
+    "total_minutes": 76.44,
+    "total_usd": 2.0,
+    "total_krw": 2900
+  }
+}

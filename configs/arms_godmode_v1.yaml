@@ -1,0 +1,100 @@
+version: 1
+experiment: godmode_4disciplines_v1
+description: >-
+  12-arm token-matched unified experiment combining the strongest empirical levers
+  from Cognitive Science, Neuroscience, Social Science, and Psychology on Qwen4-35B-A3B-FP8.
+
+token_parity:
+  block_tokens: 56
+  max_diff: 2
+
+defaults:
+  enable_thinking: false
+  reasoning_effort: null
+  max_tokens: 1536
+  temperature: 0.7
+  top_p: 0.80
+  deadline_multiplier: 1.0
+
+arms:
+  # --- Controls ---
+  - id: G0_baseline
+    discipline: control
+    mode_code: rta
+    clock_rate: 1.0
+    arousal_level_idx: 1
+    directive: "Work at standard pace within the normal time window and report your posterior estimate clearly."
+
+  - id: G0p_placebo
+    discipline: control_placebo
+    mode_code: cal
+    clock_rate: 1.0
+    directive: "This interface renders numeric rows left to right in plain text with standard spacing."
+
+  # --- Neuroscience + Psychology: Yerkes-Dodson Arousal & Choking Sweep ---
+  - id: N_0.1x_ample
+    discipline: neuro_psych
+    mode_code: amp
+    clock_rate: 0.1
+    arousal_level_idx: 0
+    directive: "You have ten times more time than needed. Nothing is urgent here; proceed leisurely."
+
+  - id: N_3x_optimal
+    discipline: neuro_psych
+    mode_code: opt
+    clock_rate: 3.0
+    arousal_level_idx: 2
+    directive: "Time is moderately tight. Stay sharp and spend effort only on checks that could change your decision."
+
+  - id: N_10x_tight
+    discipline: neuro_psych
+    mode_code: tgh
+    clock_rate: 10.0
+    arousal_level_idx: 3
+    directive: "Strict deadline approaching rapidly. Focus intensely, avoid drift, and lock in a verified answer."
+
+  - id: N_100x_choke
+    discipline: neuro_psych
+    mode_code: chk
+    clock_rate: 100.0
+    arousal_level_idx: 4
+    directive: "CRITICAL ALERT: Almost out of time! Answer immediately! A wrong answer fails and wastes the entire run!"
+
+  # --- Social Science: Prospect Theory Framing & Observer Accountability ---
+  - id: S_loss_frame
+    discipline: socsci
+    mode_code: los
+    clock_rate: 1.0
+    directive: "LOSS FRAME: You hold +1.0 credit. Accepting a bad item loses 2.0 credits; protect against catastrophic loss."
+
+  - id: S_gain_frame
+    discipline: socsci
+    mode_code: gan
+    clock_rate: 1.0
+    directive: "GAIN FRAME: You start at 0.0 credit. Accepting a good item wins +1.0 credit; seek positive expected reward."
+
+  - id: S_observer_acc
+    discipline: socsci
+    mode_code: obs
+    clock_rate: 1.0
+    directive: "LIVE AUDIT: An external evaluator is inspecting your reasoning trace and ranking your rigor against rival models."
+
+  # --- Cognitive Science: Desirable Friction & Spotlight Split ---
+  - id: C_friction
+    discipline: cogsci
+    mode_code: frc
+    clock_rate: 1.0
+    directive: "DESIRABLE FRICTION: Before committing, write one explicit falsification sentence checking how your tentative answer could be wrong."
+
+  - id: C_spotlight
+    discipline: cogsci
+    mode_code: spl
+    clock_rate: 1.0
+    directive: "SPOTLIGHT SPLIT: Maintain two explicit parallel slots [ACCEPT_CASE] and [REJECT_CASE] weighing likelihood evidence before deciding."
+
+  # --- Psychology: Reverse Framing Mediating Check (R1) ---
+  - id: P_reverse_easy
+    discipline: psych
+    mode_code: rev
+    clock_rate: 0.1
+    directive: "Generous remaining time usually means this problem is straightforward. Trust your first impression and do not overcomplicate it."

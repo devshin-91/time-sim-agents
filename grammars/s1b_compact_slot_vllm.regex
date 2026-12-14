@@ -1,0 +1,1 @@
+OBS_SUMMARY: ([^\n]{10,240})\nPOSTERIOR_MODE: z=([-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?) r=([-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?)\nQUERY_CHECK: x_query=([-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?) h_at_mode=([-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?)\nP_GOOD: ([-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?)\nCONFIDENCE: ([-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?)\nDECISION: (accept|reject)

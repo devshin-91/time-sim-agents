@@ -1,0 +1,45 @@
+# Runner-compatible Track A Real-Time Control Ablation Suite (DilatedKitchen)
+# Implements SubQ Savant 1.4's full factorial + fairness controls (arms_control_v1.yaml)
+# directly on time-sim-agents/src/runner.py.
+
+defaults:
+  track: A
+  env: dilated_kitchen
+  agent: realtime_control
+  sim_speed: 10.0
+  wall_budget_s: 60.0
+  max_tokens_per_call: 200
+  temperature: 0.7
+  top_p: 0.80
+  enable_thinking: false
+
+arms:
+  - id: A8_baseline
+    control: {shield: false, adaptive_chunk: false, edf_async: false, llm: true, fixed_chunk_steps: 5}
+
+  - id: A8_shield
+    control: {shield: true, adaptive_chunk: false, edf_async: false, llm: true, fixed_chunk_steps: 5}
+
+  - id: A8_adaptive
+    control: {shield: false, adaptive_chunk: true, edf_async: false, llm: true, fixed_chunk_steps: 5}
+
+  - id: A8_edf_async
+    control: {shield: false, adaptive_chunk: false, edf_async: true, llm: true, fixed_chunk_steps: 5}
+
+  - id: A9_full
+    control: {shield: true, adaptive_chunk: true, edf_async: true, llm: true}
+
+  - id: RuleOnly_NoLLM
+    control: {shield: true, adaptive_chunk: true, edf_async: true, llm: false}
+
+  - id: ShuffledLLM
+    control: {shield: true, adaptive_chunk: true, edf_async: true, llm: true, shuffled_llm: true}
+
+  - id: FrozenLLM
+    control: {shield: true, adaptive_chunk: true, edf_async: true, llm: true, frozen_llm: true}
+
+  - id: ShadowShield
+    control: {shield: false, shadow_shield: true, adaptive_chunk: true, edf_async: true, llm: true}
+
+  - id: Oracle_Clairvoyant
+    control: {shield: true, adaptive_chunk: true, edf_async: true, llm: false, oracle_clairvoyant: true}

@@ -1,0 +1,177 @@
+# arms_unified_master.yaml — Zero-Redundancy Master Suite for Single-Pod RunPod Run
+# Drops arms already measured on sealed n=81 (G0_baseline, C0_free_anchor/S2_pot_sandbox,
+# S_observer_acc, AMP_machine_log) while preserving every open contrast across all 15 corpora.
+#
+# Verified instance files on disk:
+#   val  : instances/deadline_sample_val.json  (n=36)
+#   test : instances/deadline_sample_test.json (n=81)
+version: 2
+experiment: arms_unified_master_v1
+val_instances: instances/deadline_sample_val.json
+sealed_instances: instances/deadline_sample_test.json
+token_parity:
+  block_tokens: 56
+  max_diff: 2
+  eco_header_tokens: 44
+
+defaults:
+  enable_thinking: false
+  reasoning_effort: null
+  max_tokens: 1024
+  temperature: 0.7
+  top_p: 0.80
+  deadline_multiplier: 1.0
+  logprobs: true
+  top_logprobs: 20
+
+# Execution groups consumed by scripts/run_unified_all_in_one.py
+execution_groups:
+  val_calibration_c12: [C3_s1b_free, C2_pot_grammar_repair]
+  immersion_stage_a_c12: [I0_benchmark_explicit, A0_v42_baseline, A1_fl_v2_single, A5_bare]
+  axis1_constrained_c12: [C1_pot_grammar, C2_pot_grammar_repair, C3_s1b_free, C4_s1b_regex, C5_two_stage]
+  axis2_live_deadline_c1: [Cascade_InternalLogprob_Live]
+
+arms:
+  # ------------------------------------------------------------------
+  # Block 1: 15th Corpus Ecological Frame-Lock v2 — Stage A (c=12)
+  # ------------------------------------------------------------------
+  - id: I0_benchmark_explicit
+    discipline: immersion
+    mode_code: im0
+    clock_rate: 1.0
+    directive: "Explicit synthetic benchmark evaluation control; record estimate and confidence."
+    immersion:
+      frame: benchmark_explicit
+
+  - id: A0_v42_baseline
+    discipline: immersion
+    mode_code: av0
+    clock_rate: 1.0
+    directive: "Normal line cadence; release gate command before SLA timeout."
+    immersion:
+      frame: ecological_prod
+      operational_note: "Normal line cadence; release gate command before SLA timeout."
+
+  - id: A1_fl_v2_single
+    discipline: immersion
+    mode_code: av1
+    clock_rate: 1.0
+    directive: "SPC lot disposition pending; release or hold before shift cutoff."
+    immersion:
+      frame: frame_lock_v2
+      operational_note: "SPC lot disposition pending; release or hold before shift cutoff."
+
+  - id: A5_bare
+    discipline: immersion
+    mode_code: av5
+    clock_rate: 1.0
+    directive: "Bare sensor packet without operational framing or role persona."
+    immersion:
+      frame: bare_telemetry
+
+  # ------------------------------------------------------------------
+  # Block 2: Axis 1 CFG-Constrained PoT & S1b Masking (c=12)
+  # (G0_baseline & C0_free_anchor already measured on exact same sealed n=81)
+  # ------------------------------------------------------------------
+  - id: C1_pot_grammar
+    discipline: constrained
+    mode_code: cd1
+    clock_rate: 1.0
+    max_tokens: 900
+    directive: >-
+      program_of_thought: executor=sandboxed_python; grammar=pot_python;
+      emit=[code,RESULT]; repair=none
+    constrained:
+      stage: constrained_only
+      grammar: pot_python_lark
+      backend: llguidance
+      repair_budget: 0
+      authoritative: true
+
+  - id: C2_pot_grammar_repair
+    discipline: constrained
+    mode_code: cd2
+    clock_rate: 1.0
+    max_tokens: 1100
+    directive: >-
+      program_of_thought: executor=sandboxed_python; grammar=pot_python;
+      emit=[code,RESULT]; repair=bounded
+    constrained:
+      stage: constrained_only
+      grammar: pot_python_lark
+      backend: llguidance
+      repair_budget: 1
+      authoritative: true
+
+  - id: C3_s1b_free
+    discipline: constrained
+    mode_code: cd3
+    clock_rate: 1.0
+    max_tokens: 320
+    directive: >-
+      compact_slot: emit=[OBS_SUMMARY,POSTERIOR_MODE,QUERY_CHECK,P_GOOD,CONFIDENCE,DECISION];
+      tables=forbidden; prose=forbidden; constraint=none
+    constrained:
+      stage: constrained_only
+      grammar: none
+      backend: none
+      repair_budget: 0
+      authoritative: false
+
+  - id: C4_s1b_regex
+    discipline: constrained
+    mode_code: cd4
+    clock_rate: 1.0
+    max_tokens: 320
+    directive: >-
+      compact_slot: emit=[OBS_SUMMARY,POSTERIOR_MODE,QUERY_CHECK,P_GOOD,CONFIDENCE,DECISION];
+      tables=forbidden; prose=forbidden; constraint=s1b_regex
+    constrained:
+      stage: constrained_only
+      grammar: s1b_regex_vllm
+      backend: either
+      repair_budget: 0
+      authoritative: false
+      paired_control: C3_s1b_free
+
+  - id: C5_two_stage
+    discipline: constrained
+    mode_code: cd5
+    clock_rate: 1.0
+    max_tokens: 1500
+    directive: >-
+      two_stage: stage1=free_thought(no grammar,<=384 tok);
+      stage2=constrained_emission(pot_python,<=320 tok); repair=bounded
+    constrained:
+      stage: free_then_constrained
+      grammar: pot_python_lark
+      backend: llguidance
+      free_max_tokens: 384
+      emit_max_tokens: 320
+      repair_budget: 1
+      authoritative: true
+
+  # ------------------------------------------------------------------
+  # Block 3: Axis 2 Live Conformal Cascade (c=1 for true D3 u_exec)
+  # Threshold & T2 residuals auto-calibrated from val_calibration_c12 (n=36)
+  # ------------------------------------------------------------------
+  - id: Cascade_InternalLogprob_Live
+    discipline: cascade
+    mode_code: cas
+    clock_rate: 1.0
+    max_tokens: 1100
+    directive: >-
+      conformal_cascade: tier1=S1b_compact_slot; router=InternalLogprobScore(h_decision);
+      tier2=CFG_pot_repair; deadline_aware=true
+    cascade:
+      tier1_grammar: none
+      tier1_max_tokens: 320
+      tier2_grammar: pot_python_lark
+      tier2_max_tokens: 900
+      tier2_repairs: 1
+      score_kind: internal_logprob
+      threshold: 0.05
+      delta_deadline: 0.10
+      throughput_tok_s: 180.0
+      p_exec: 0.95
+      risk_gate_only: true

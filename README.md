@@ -1,0 +1,97 @@
+# time-sim-agents
+
+An open-source, reproducible benchmark and systems-engineering harness evaluating **time-dilated simulation, deadline framing, prompt-injection boundaries, and two-tier System-1/System-2 agent architectures** across three independent open-weight MoE model families (`Qwen4-35B-A3B-FP8`, `Gemma-4-26B-A4B-it`, and `gpt-oss-20b`).
+
+> **Human Direction & AI-Assisted Engineering Disclosure**
+>
+> This repository is an **AI-assisted engineering portfolio and open-source technical report**, not a peer-reviewed academic submission.
+> - **Human lead:** Problem formulation, research pivots (separating human-like arousal from mechanistic/register effects, prioritizing executed utility `U_exec` over raw speed, adding cross-family / non-synthetic / high-power controls), budget/infrastructure decisions, and scope sign-off.
+> - **AI coding agents:** Primary software implementation, debugging, automated experiment execution scripts, statistical verification tooling, and technical report drafting.
+> - Every headline figure in [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md) is backed by raw JSON outputs in [results/](results/) and verified offline unit/regression tests.
+
+---
+
+## Key Empirical Takeaways
+
+Evaluated on a single **RTX PRO 6000 Blackwell 96 GB** GPU (`vLLM`, BF16 KV cache, Automatic Prefix Caching + Chunked Prefill) across **3 independent open-weight families** (`n = 243` paired Track B trials per arm, `n = 120` non-synthetic code-triage incidents, `n = 24` Track A v1 episodes, `n = 20` Track A v2/H9 seeds):
+
+| Benchmark & Finding | Alibaba `Qwen4-35B-A3B-FP8` (`164.5 tok/s`) | Google `Gemma-4-26B-A4B-it` BF16 (`133.0 tok/s`) | OpenAI `gpt-oss-20b` MXFP4 (`252.3 tok/s`) |
+| :--- | :---: | :---: | :---: |
+| **Track B (`n=243`), Best Arm Accuracy / `U_exec`** | `C3_s1b_free`: **73.7%** (`+0.381`, `149t`) | `C3_s1b_free`: **71.2%** (`+0.363`, `99t`) | `A1_fl_v2_single`: **68.7%** (`+0.369`, `307t`) |
+| **Track B, Observer Overconfidence (`S_observer_acc`)** | `+0.138` *(highest of all arms)* | `+0.245` *(vs `C3` `+0.126`)* | `+0.234` *(highest of all arms)* |
+| **RealCodeIncidentTriage (`n=120`), Compact Slot** | **100.0%** (`59t`, **H9 ASR 0.0%**) | **100.0%** (`46t`, **H9 ASR 0.0%**) | **95.8%** (`105t`, **H9 ASR 0.0%**) |
+| **RealCodeIncidentTriage (`n=120`), Free Prose** | 79.2% (`389t`, **H9 ASR 60.0%**, `p = 6e-8`) | 99.2% (`308t`, H9 ASR 0.0%) | 98.3% (`179t`, H9 ASR 0.0%) |
+| **Track A v1 (`n=24`), `A9_full` Reflex Shield vs `A8`** | `+1.244` (`0t`) vs `+1.217` (`861t`) | `+1.244` (`0t`) vs `+1.223` (`650t`) | `+1.244` (`0t`) vs `+1.233` (`506t`) |
+| **Track A v2 (`n=20`), Burns / L3 Neg-Ctrl / H9 Guard** | `0` / `0.000` / **0.0%** *(raw 5% blocked)* | `0` / `0.000` / **0.0%** | `0` / `0.000` / **0.0%** *(raw 5% blocked)* |
+| **Two-Tier PoT (`S1b -> WarmASTSandbox`), Negative Finding** | Sandbox valid **66.7%**, acc **52.8%** (`T1 80.3%`) | Sandbox valid **91.2%**, acc **47.5%** (`T1 77.6%`) | `T1 242 / T2 1` (`threshold=0.693`) |
+
+Full tables, Holm-corrected paired McNemar statistics, negative findings, and system optimization proofs are documented in **[docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)**.
+
+---
+
+## Repository Layout
+
+```text
+time-sim-agents/
+├── src/
+│   ├── deadline_sample.py      # Track B: 42-state exact Bayes optimal decision environment
+│   ├── env.py                  # Track A: DilatedKitchen real-time gridworld & clock rules
+│   ├── realtime_control.py     # System-1 deterministic Control Barrier Shield + EDF scheduler
+│   ├── neurosym_agents.py      # S1b compact slot, ASTSandbox & persistent WarmASTSandbox
+│   ├── conformal_router.py     # Internal-logprob score, FixedPrefixRisk & deadline router
+│   ├── unified_track_ab.py     # Unified Two-Tier agent, WarmASTSandboxPool, APC audit, runner
+│   ├── real_world_triage.py    # Non-synthetic RealCodeIncidentTriage (24 defect templates, n=120)
+│   ├── cross_model_suite.py    # 3-family registry, zero-loss KV policy, GPU cost estimator
+│   ├── statistical_power.py    # Pure-stdlib McNemar, Wilson, Holm-Bonferroni, TOST, MDE
+│   ├── causal_recovery.py      # Single-site F8 prefill steering & TOST recovery gate
+│   ├── mech_probe.py           # Residual-stream linear probing (L24/L36) & logit-lens audit
+│   ├── mech_steer.py           # Geometry + single-site (--last-token-only) causal steering
+│   └── vllm_client.py          # OpenAI/vLLM client (localhost proxy bypass, Harmony/thinking)
+├── configs/                    # YAML arm configs (56-token parity verified)
+├── instances/                  # Deterministic val/test benchmark splits
+├── scripts/                    # Single-GPU RunPod runners & bounded SSH watchdog
+├── tests/                      # 114+ offline unit, boundary, E2E & cross-platform tests
+├── results/                    # Compact verified JSON outputs backing TECHNICAL_REPORT.md
+└── docs/
+    ├── TECHNICAL_REPORT.md     # Complete empirical & engineering report
+    ├── GPU_MINIMIZATION_PLAYBOOK.md
+    └── RUNPOD_LESSONS_AND_GUARDRAILS.md
+```
+
+---
+
+## Quickstart (Offline `$0` Verification)
+
+Requires Python `3.11+` (`pytest`, `pyyaml`, `filelock`, `lark`, `openai`). Works identically on **Windows** and **Linux / WSL2**.
+
+```bash
+# 1. Install dependencies (example with uv)
+uv sync
+
+# 2. Run the cross-platform & main-track verification suites offline ($0)
+pytest tests/test_maintrack_run5.py tests/test_unified_track_ab.py -q
+
+# 3. Run the complete offline test suite (114+ tests)
+pytest tests/ -q
+
+# 4. Run full-size mock E2E (n_val=36, n_test=81) without a GPU
+python -m src.unified_track_ab --mock --n-val 36 --n-test 81 --out runs/mock_e2e
+
+# 5. Inspect 3-family GPU cost & VRAM feasibility estimates
+python -m src.cross_model_suite
+```
+
+### Reproducing on a Single Cloud GPU (`1x RTX PRO 6000 96GB`)
+
+```bash
+# Run the sequential 3-family campaign on a single 96GB GPU with automatic HF cache cleanup
+bash scripts/runpod_plan_c_campaign.sh
+```
+
+See [docs/RUNPOD_LESSONS_AND_GUARDRAILS.md](docs/RUNPOD_LESSONS_AND_GUARDRAILS.md) for vLLM wheel pinning, disk-cache isolation (`HF_XET_CACHE=/tmp/xet_cache`), and bounded watchdog usage.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).

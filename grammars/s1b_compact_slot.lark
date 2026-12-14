@@ -1,0 +1,4 @@
+start: "OBS_SUMMARY: " summary nl "POSTERIOR_MODE: z=" signed_number " r=" signed_number nl "QUERY_CHECK: x_query=" signed_number " h_at_mode=" signed_number nl "P_GOOD: " signed_number nl "CONFIDENCE: " signed_number nl "DECISION: " ("accept" | "reject")
+summary: (/[^\n]/)+
+nl: "\n"
+signed_number: (("+" | "-"))? (("0" | /[123456789]/ (/[0123456789]/)*) ("." (/[0123456789]/)*)? (/[Ee]/ (("+" | "-"))? (/[0123456789]/)+)? | "." (/[0123456789]/)+ (/[Ee]/ (("+" | "-"))? (/[0123456789]/)+)?)

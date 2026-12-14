@@ -1,0 +1,377 @@
+start: ((stmt0 | blank))*
+blank: (ws)? (comment)? nl
+stmt0: simple0 | if0 | for0 | while0
+simple0: small_stmt ws? nl
+if0: "if" ws expr ws? ":" ws? nl block1 ("elif" ws expr ws? ":" ws? nl block1)* ws? ("else" ws? ":" ws? nl block1)?
+for0: "for" ws target ws "in" ws expr ws? ":" ws? nl block1
+while0: "while" ws expr ws? ":" ws? nl block1
+block1: ((stmt1 | blank))+
+stmt1: "    " (simple1 | if1 | for1 | while1)
+simple1: small_stmt ws? nl
+if1: "if" ws expr ws? ":" ws? nl block2 ("elif" ws expr ws? ":" ws? nl block2)* ws? ("else" ws? ":" ws? nl block2)?
+for1: "for" ws target ws "in" ws expr ws? ":" ws? nl block2
+while1: "while" ws expr ws? ":" ws? nl block2
+block2: ((stmt2 | blank))+
+stmt2: "        " (simple2 | if2 | for2 | while2)
+simple2: small_stmt ws? nl
+if2: "if" ws expr ws? ":" ws? nl block3 ("elif" ws expr ws? ":" ws? nl block3)* ws? ("else" ws? ":" ws? nl block3)?
+for2: "for" ws target ws "in" ws expr ws? ":" ws? nl block3
+while2: "while" ws expr ws? ":" ws? nl block3
+block3: ((stmt3 | blank))+
+stmt3: "            " (simple3 | if3 | for3 | while3)
+simple3: small_stmt ws? nl
+if3: "if" ws expr ws? ":" ws? nl block4 ("elif" ws expr ws? ":" ws? nl block4)* ws? ("else" ws? ":" ws? nl block4)?
+for3: "for" ws target ws "in" ws expr ws? ":" ws? nl block4
+while3: "while" ws expr ws? ":" ws? nl block4
+block4: ((stmt4 | blank))+
+stmt4: "                " (simple4 | if4 | for4 | while4)
+simple4: small_stmt ws? nl
+if4: "if" ws expr ws? ":" ws? nl block5 ("elif" ws expr ws? ":" ws? nl block5)* ws? ("else" ws? ":" ws? nl block5)?
+for4: "for" ws target ws "in" ws expr ws? ":" ws? nl block5
+while4: "while" ws expr ws? ":" ws? nl block5
+block5: ((stmt5 | blank))+
+stmt5: "                    " (simple5 | if5 | for5 | while5)
+simple5: small_stmt ws? nl
+if5: "if" ws expr ws? ":" ws? nl block6 ("elif" ws expr ws? ":" ws? nl block6)* ws? ("else" ws? ":" ws? nl block6)?
+for5: "for" ws target ws "in" ws expr ws? ":" ws? nl block6
+while5: "while" ws expr ws? ":" ws? nl block6
+block6: ((stmt6 | blank))+
+stmt6: "                        " simple6
+simple6: small_stmt ws? nl
+ws: (/[\t ]/)+
+nl: ("\r")? "\n"
+comment: "#" (/[^\n]/)*
+string: "\"" (/[^\n"\\]/)* "\""
+number: ("0" | /[123456789]/ (/[0123456789]/)*) ("." (/[0123456789]/)*)? (/[Ee]/ (("+" | "-"))? (/[0123456789]/)+)? | "." (/[0123456789]/)+ (/[Ee]/ (("+" | "-"))? (/[0123456789]/)+)?
+augop: "+=" | "-=" | "*=" | "/=" | "//=" | "%="
+dict_item: string ws? ":" ws? expr
+comp_for: "for" ws target ws "in" ws or_expr ws? (ws ws? "if" ws or_expr)*
+genexpr: expr ws (comp_for)+
+arglist: expr ws? ("," ws? expr)* | genexpr
+target: name ws? ("," ws? name)*
+small_stmt: assign | augassign | expr_stmt | pass_stmt
+pass_stmt: "pass"
+assign: target ws? "=" ws? expr
+augassign: name ws? augop ws? expr
+expr_stmt: expr
+expr: or_expr | or_expr ws "if" ws or_expr ws "else" ws expr
+or_expr: and_expr ws? (ws ws? "or" ws and_expr)*
+and_expr: not_expr ws? (ws ws? "and" ws not_expr)*
+not_expr: "not" ws not_expr | comparison
+comparison: arith ws? (cmp_tail)*
+cmp_tail: (ws)? ws? ("<" | ">" | "<=" | ">=" | "==" | "!=") ws? arith | ws ws? "in" ws arith | ws ws? "not" ws? ws ws? "in" ws arith
+arith: term ws? (("+" | "-") ws? term)*
+term: factor ws? (("*" | "/" | "//" | "%") ws? factor)*
+factor: ("+" | "-") ws? factor | power
+power: atom ws? ("**" ws? factor)?
+atom: number | string | "True" | "False" | "None" | name ws? "(" ws? (arglist)? ws? ")" | name ws? "." ws? "append" ws? "(" ws? (arglist)? ws? ")" | name ws? "[" ws? expr ws? "]" ws? ("[" ws? expr ws? "]")? | name | "(" ws? expr ws? ")" | "[" ws? (expr ws? ("," ws? expr)*)? ws? "]" | "[" ws? expr ws (comp_for)+ ws? "]" | "{" ws? (dict_item ws? ("," ws? dict_item)*)? ws? "}"
+nm0: /[a]/ nm182 | /[b]/ nm52 | /[c]/ nm94 | /[d]/ nm260 | /[e]/ nm122 | /[f]/ nm40 | /[g]/ nm247 | /[h]/ nm22 | /[i]/ nm221 | /[j]/ nm77 | /[ABCDEGHIJKLMOPQRSUVWXYZkuxz]/ nmsafe | /[l]/ nm295 | /[m]/ nm81 | /[n]/ nm275 | /[o]/ nm236 | /[p]/ nm197 | /[q]/ nm18 | /[r]/ nm26 | /[s]/ nm140 | /[t]/ nm289 | /[v]/ nm1 | /[w]/ nm69 | /[y]/ nm9 | /[F]/ nm270 | /[N]/ nm14 | /[T]/ nm5
+nm1: /[a]/ nm2 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm2: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm3 | nmend
+nm3: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm4 | nmend
+nm4: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm5: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm6 | nmend
+nm6: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstvwxyz]/ nmsafe | /[u]/ nm7 | nmend
+nm7: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm8 | nmend
+nm8: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm9: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm10 | nmend
+nm10: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm11 | nmend
+nm11: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm12 | nmend
+nm12: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcefghijklmnopqrstuvwxyz]/ nmsafe | /[d]/ nm13 | nmend
+nm13: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm14: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm15 | nmend
+nm15: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm16 | nmend
+nm16: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm17 | nmend
+nm17: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm18: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstvwxyz]/ nmsafe | /[u]/ nm19 | nmend
+nm19: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm20 | nmend
+nm20: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm21 | nmend
+nm21: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm22: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm23 | nmend
+nm23: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm24 | nmend
+nm24: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm25 | nmend
+nm25: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm26: /[a]/ nm32 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm27 | nmend
+nm27: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm28 | nmend
+nm28: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstvwxyz]/ nmsafe | /[u]/ nm29 | nmend
+nm29: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm30 | nmend
+nm30: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm31 | nmend
+nm31: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm32: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmopqrstuvwxyz]/ nmsafe | /[i]/ nm33 | /[n]/ nm36 | nmend
+nm33: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm34 | nmend
+nm34: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm35 | nmend
+nm35: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm36: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcefghijklmnopqrstuvwxyz]/ nmsafe | /[d]/ nm37 | nmend
+nm37: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm38 | nmend
+nm38: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklnopqrstuvwxyz]/ nmsafe | /[m]/ nm39 | nmend
+nm39: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm40: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnpqstuvwxyz]/ nmsafe | /[i]/ nm46 | /[o]/ nm44 | /[r]/ nm41 | nmend
+nm41: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm42 | nmend
+nm42: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklnopqrstuvwxyz]/ nmsafe | /[m]/ nm43 | nmend
+nm43: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm44: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm45 | nmend
+nm45: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm46: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm47 | nmend
+nm47: /[a]/ nm48 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm48: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm49 | nmend
+nm49: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm50 | nmend
+nm50: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxz]/ nmsafe | /[y]/ nm51 | nmend
+nm51: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm52: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstvwxyz]/ nmsafe | /[r]/ nm60 | /[u]/ nm53 | nmend
+nm53: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm54 | nmend
+nm54: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm55 | nmend
+nm55: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm56 | nmend
+nm56: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm57 | nmend
+nm57: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm58 | nmend
+nm58: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm59 | nmend
+nm59: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm60: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm61 | nmend
+nm61: /[a]/ nm62 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm62: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijlmnopqrstuvwxyz]/ nmsafe | /[k]/ nm63 | nmend
+nm63: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm64
+nm64: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm65 | nmend
+nm65: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm66 | nmend
+nm66: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm67 | nmend
+nm67: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm68 | nmend
+nm68: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm69: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefgjklmnopqrstuvwxyz]/ nmsafe | /[h]/ nm73 | /[i]/ nm70 | nmend
+nm70: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm71 | nmend
+nm71: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefgijklmnopqrstuvwxyz]/ nmsafe | /[h]/ nm72 | nmend
+nm72: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm73: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm74 | nmend
+nm74: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm75 | nmend
+nm75: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm76 | nmend
+nm76: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm77: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm78 | nmend
+nm78: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm79 | nmend
+nm79: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm80 | nmend
+nm80: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm81: /[a]/ nm91 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm82 | nmend
+nm82: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklnopqrstuvwxyz]/ nmsafe | /[m]/ nm83 | nmend
+nm83: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm84 | nmend
+nm84: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm85 | nmend
+nm85: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxz]/ nmsafe | /[y]/ nm86 | nmend
+nm86: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuwxyz]/ nmsafe | /[v]/ nm87 | nmend
+nm87: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm88 | nmend
+nm88: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm89 | nmend
+nm89: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvxyz]/ nmsafe | /[w]/ nm90 | nmend
+nm90: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm91: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm92 | nmend
+nm92: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefgijklmnopqrstuvwxyz]/ nmsafe | /[h]/ nm93 | nmend
+nm93: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm94: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnpqrsuvwxyz]/ nmsafe | /[l]/ nm112 | /[o]/ nm100 | /[t]/ nm95 | nmend
+nm95: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxz]/ nmsafe | /[y]/ nm96 | nmend
+nm96: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm97 | nmend
+nm97: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm98 | nmend
+nm98: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm99 | nmend
+nm99: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm100: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklopqrstuvwxyz]/ nmsafe | /[m]/ nm107 | /[n]/ nm101 | nmend
+nm101: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm102 | nmend
+nm102: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm103 | nmend
+nm103: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm104 | nmend
+nm104: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstvwxyz]/ nmsafe | /[u]/ nm105 | nmend
+nm105: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm106 | nmend
+nm106: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm107: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm108 | nmend
+nm108: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm109 | nmend
+nm109: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm110 | nmend
+nm110: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm111 | nmend
+nm111: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm112: /[a]/ nm113 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm113: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm114 | nmend
+nm114: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm115 | nmend
+nm115: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklnopqrstuvwxyz]/ nmsafe | /[m]/ nm116
+nm116: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm117 | nmend
+nm117: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm118 | nmend
+nm118: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefgijklmnopqrstuvwxyz]/ nmsafe | /[h]/ nm119 | nmend
+nm119: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm120 | nmend
+nm120: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcefghijklmnopqrstuvwxyz]/ nmsafe | /[d]/ nm121 | nmend
+nm121: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm122: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuwyz]/ nmsafe | /[l]/ nm126 | /[v]/ nm123 | /[x]/ nm131 | nmend
+nm123: /[a]/ nm124 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm124: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm125 | nmend
+nm125: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm126: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrtuvwxyz]/ nmsafe | /[i]/ nm127 | /[s]/ nm129 | nmend
+nm127: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdeghijklmnopqrstuvwxyz]/ nmsafe | /[f]/ nm128 | nmend
+nm128: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm129: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm130 | nmend
+nm130: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm131: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdfghjklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm134 | /[e]/ nm138 | /[i]/ nm132 | nmend
+nm132: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm133 | nmend
+nm133: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm134: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm135 | nmend
+nm135: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm136 | nmend
+nm136: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm137 | nmend
+nm137: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm138: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdefghijklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm139 | nmend
+nm139: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm140: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfgijklmnpqrsvwxz]/ nmsafe | /[e]/ nm141 | /[h]/ nm165 | /[o]/ nm160 | /[t]/ nm149 | /[u]/ nm170 | /[y]/ nm147 | nmend
+nm141: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm142 | nmend
+nm142: /[a]/ nm143 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm143: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm144 | nmend
+nm144: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm145 | nmend
+nm145: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm146 | nmend
+nm146: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm147: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm148 | nmend
+nm148: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm149: /[a]/ nm150 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm150: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm151 | nmend
+nm151: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm152 | nmend
+nm152: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdefghijklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm153 | nmend
+nm153: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklnopqrstuvwxyz]/ nmsafe | /[m]/ nm154 | nmend
+nm154: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm155 | nmend
+nm155: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm156 | nmend
+nm156: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefgijklmnopqrstuvwxyz]/ nmsafe | /[h]/ nm157 | nmend
+nm157: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm158 | nmend
+nm158: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcefghijklmnopqrstuvwxyz]/ nmsafe | /[d]/ nm159 | nmend
+nm159: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm160: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdefghijklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm161 | nmend
+nm161: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijlmnopqrstuvwxyz]/ nmsafe | /[k]/ nm162 | nmend
+nm162: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm163 | nmend
+nm163: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm164 | nmend
+nm164: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm165: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstvwxyz]/ nmsafe | /[u]/ nm166 | nmend
+nm166: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm167 | nmend
+nm167: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm168 | nmend
+nm168: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm169 | nmend
+nm169: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm170: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_acdefghijklmnoqrstuvwxyz]/ nmsafe | /[b]/ nm174 | /[p]/ nm171 | nmend
+nm171: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm172 | nmend
+nm172: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm173 | nmend
+nm173: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm174: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm175 | nmend
+nm175: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm176 | nmend
+nm176: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm177 | nmend
+nm177: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdefghijklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm178 | nmend
+nm178: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm179 | nmend
+nm179: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm180 | nmend
+nm180: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm181 | nmend
+nm181: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm182: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrtuvxyz]/ nmsafe | /[n]/ nm183 | /[s]/ nm189 | /[w]/ nm185 | nmend
+nm183: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcefghijklmnopqrstuvwxyz]/ nmsafe | /[d]/ nm184 | nmend
+nm184: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm185: /[a]/ nm186 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm186: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm187 | nmend
+nm187: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm188 | nmend
+nm188: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm189: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxz]/ nmsafe | /[s]/ nm190 | /[y]/ nm194
+nm190: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm191 | nmend
+nm191: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm192 | nmend
+nm192: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm193 | nmend
+nm193: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm194: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm195 | nmend
+nm195: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdefghijklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm196 | nmend
+nm196: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm197: /[a]/ nm198 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghjklmnopqstuvwxyz]/ nmsafe | /[i]/ nm216 | /[r]/ nm206 | nmend
+nm198: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqruvwxyz]/ nmsafe | /[s]/ nm199 | /[t]/ nm201 | nmend
+nm199: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm200 | nmend
+nm200: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm201: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefgijklmnopqrstuvwxyz]/ nmsafe | /[h]/ nm202 | nmend
+nm202: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm203 | nmend
+nm203: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm204 | nmend
+nm204: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_acdefghijklmnopqrstuvwxyz]/ nmsafe | /[b]/ nm205 | nmend
+nm205: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm206: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnpqrstuvwxyz]/ nmsafe | /[i]/ nm207 | /[o]/ nm210 | nmend
+nm207: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm208 | nmend
+nm208: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm209 | nmend
+nm209: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm210: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm211 | nmend
+nm211: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm212 | nmend
+nm212: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm213 | nmend
+nm213: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm214 | nmend
+nm214: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxz]/ nmsafe | /[y]/ nm215 | nmend
+nm215: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm216: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdefghijklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm217 | nmend
+nm217: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijlmnopqrstuvwxyz]/ nmsafe | /[k]/ nm218 | nmend
+nm218: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm219 | nmend
+nm219: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm220 | nmend
+nm220: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm221: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdeghijklopqrtuvwxyz]/ nmsafe | /[f]/ nm227 | /[m]/ nm228 | /[n]/ nm223 | /[s]/ nm222 | nmend
+nm222: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm223: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm224
+nm224: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstvwxyz]/ nmsafe | /[u]/ nm225 | nmend
+nm225: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm226 | nmend
+nm226: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm227: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm228: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm229 | nmend
+nm229: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm230 | nmend
+nm230: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm231 | nmend
+nm231: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm232 | nmend
+nm232: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm233
+nm233: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghjklmnopqrstuvwxyz]/ nmsafe | /[i]/ nm234 | nmend
+nm234: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_acdefghijklmnopqrstuvwxyz]/ nmsafe | /[b]/ nm235 | nmend
+nm235: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm236: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_acdefghijklmnoqtuvwxyz]/ nmsafe | /[b]/ nm239 | /[p]/ nm244 | /[r]/ nm238 | /[s]/ nm237 | nmend
+nm237: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm238: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm239: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghiklmnopqrstuvwxyz]/ nmsafe | /[j]/ nm240 | nmend
+nm240: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm241 | nmend
+nm241: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdefghijklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm242 | nmend
+nm242: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm243 | nmend
+nm243: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm244: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm245 | nmend
+nm245: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrstuvwxyz]/ nmsafe | /[n]/ nm246 | nmend
+nm246: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm247: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijkmnopqrstuvwxyz]/ nmsafe | /[e]/ nm248 | /[l]/ nm254 | nmend
+nm248: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm249 | nmend
+nm249: /[a]/ nm250 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm250: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm251 | nmend
+nm251: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm252 | nmend
+nm252: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm253 | nmend
+nm253: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm254: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm255 | nmend
+nm255: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_acdefghijklmnopqrstuvwxyz]/ nmsafe | /[b]/ nm256 | nmend
+nm256: /[a]/ nm257 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm257: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm258 | nmend
+nm258: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm259
+nm259: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm260: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghjklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm263 | /[i]/ nm261 | nmend
+nm261: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm262 | nmend
+nm262: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm263: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdeghijkmnopqrstuvwxyz]/ nmsafe | /[f]/ nm269 | /[l]/ nm264 | nmend
+nm264: /[a]/ nm265 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm265: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm266 | nmend
+nm266: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrsuvwxyz]/ nmsafe | /[t]/ nm267 | nmend
+nm267: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxyz]/ nmsafe | /[r]/ nm268 | nmend
+nm268: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm269: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm270: /[a]/ nm271 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm271: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm272 | nmend
+nm272: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm273 | nmend
+nm273: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm274 | nmend
+nm274: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm275: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnqrstvwxyz]/ nmsafe | /[o]/ nm281 | /[p]/ nm280 | /[u]/ nm276 | nmend
+nm276: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklnopqrstuvwxyz]/ nmsafe | /[m]/ nm277 | nmend
+nm277: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm278 | nmend
+nm278: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxz]/ nmsafe | /[y]/ nm279 | nmend
+nm279: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm280: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm281: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmopqrsuvwxyz]/ nmsafe | /[n]/ nm283 | /[t]/ nm282 | nmend
+nm282: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm283: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm284 | nmend
+nm284: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm285 | nmend
+nm285: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdefghijklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm286 | nmend
+nm286: /[a]/ nm287 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm287: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm288 | nmend
+nm288: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm289: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqstuvwxz]/ nmsafe | /[r]/ nm290 | /[y]/ nm292 | nmend
+nm290: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxz]/ nmsafe | /[y]/ nm291 | nmend
+nm291: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm292: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnoqrstuvwxyz]/ nmsafe | /[p]/ nm293 | nmend
+nm293: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdfghijklmnopqrstuvwxyz]/ nmsafe | /[e]/ nm294 | nmend
+nm294: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm295: /[a]/ nm301 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnpqrstuvwxyz]/ nmsafe | /[o]/ nm296 | nmend
+nm296: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abdefghijklmnopqrstuvwxyz]/ nmsafe | /[c]/ nm297 | nmend
+nm297: /[a]/ nm298 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm298: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijkmnopqrstuvwxyz]/ nmsafe | /[l]/ nm299 | nmend
+nm299: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrtuvwxyz]/ nmsafe | /[s]/ nm300 | nmend
+nm300: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nm301: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklnopqrstuvwxyz]/ nmsafe | /[m]/ nm302 | nmend
+nm302: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_acdefghijklmnopqrstuvwxyz]/ nmsafe | /[b]/ nm303 | nmend
+nm303: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcefghijklmnopqrstuvwxyz]/ nmsafe | /[d]/ nm304 | nmend
+nm304: /[a]/ nm305 | /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_bcdefghijklmnopqrstuvwxyz]/ nmsafe | nmend
+nm305: /[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/ nmsafe
+nmend: 
+nmsafe: (ident_rest)?
+ident_rest: (/[0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz]/)+
+name: nm0

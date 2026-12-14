@@ -1,0 +1,468 @@
+# arms_constrained_v1.yaml
+# Grammar-constrained POT + compact-slot suite on top of the counteraxis_v2 harness.
+# Loader: src/godmode.py::load_godmode_yaml -> GodArmSpec.from_dict
+# Extension: GodArmSpec needs one extra field `constrained: dict | None` (same pattern as `neurosym`).
+#
+#   anchors (replicate, identical directives to arms_counteraxis_v2.yaml)
+#     G0_baseline
+#   required arms (must run; the scientific question needs all six)
+#     C0_free_anchor, C1_pot_grammar, C2_pot_grammar_repair,
+#     C3_s1b_free, C4_s1b_regex, C5_two_stage, C6_dccd
+#   optional arms (run only if budget remains, in this priority order)
+#     C7_pot_gbnf_xgrammar, C8_s1b_regex_placebo, C9_pot_template,
+#     C10_pot_speculative
+#
+# Sealed set: data/trials_v2_sealed_n81.jsonl (the same 81 instances as
+# runs/counteraxis_v2_sealed_n81 and runs/neurosym_potv2_sealed_n81).
+# Never regenerate instances for this run.
+#
+# Reference measurements this run must beat (runs/neurosym_potv2_sealed_n81):
+#   S2_pot_sandbox      : accuracy 0.875, valid 60/80, tokens_out_mean 982
+#   S1_schema_cot      : accuracy 0.367
+#   S1b_compact_slot   : accuracy 0.790, tokens_out_mean 168.8, ECE 0.066, AUROC_int 0.767
+
+version: 1
+experiment: arms_constrained_v1
+description: >-
+  Does decode-time grammar enforcement remove the 25% syntax/forbidden-name
+  failures of free-form POT without distorting the decision distribution?
+  Separates (a) grammar-only, (b) grammar+bounded repair, (c) free-thought then
+  constrained emission, (d) draft-conditioned constrained decoding (DCCD), and
+  (e) regex-constrained compact slots with a paired unconstrained control.
+
+model: Qwen4-35B-A3B-FP8
+sealed_instances: data/trials_v2_sealed_n81.jsonl
+n_instances: 81
+seed: 2026
+reference_run: runs/neurosym_potv2_sealed_n81
+
+# ----------------------------------------------------------------------------------
+# RunPod priority: required first, then optional in listed order until hard stop.
+# ----------------------------------------------------------------------------------
+required_arms:
+  - C0_free_anchor
+  - C1_pot_grammar
+  - C2_pot_grammar_repair
+  - C3_s1b_free
+  - C4_s1b_regex
+  - C5_two_stage
+  - C6_dccd
+optional_arms_priority:
+  - C7_pot_gbnf_xgrammar
+  - C8_s1b_regex_placebo
+  - C9_pot_template
+  - C10_pot_speculative
+
+# ----------------------------------------------------------------------------------
+# Budget: remaining pool 6.94 USD, this run <= 1.50 USD, hard stop at 1.35 USD.
+# Required seven arms are sized at ~0.62M in / ~0.48M out worst case.
+# ----------------------------------------------------------------------------------
+budget:
+  total_usd: 1.50
+  hard_stop_usd: 1.35
+  remaining_pool_usd: 6.94
+  price_table:            # FILL from the provider before launch
+    input_per_mtok_usd: null
+    output_per_mtok_usd: null
+  token_budget:
+    input_tokens: 700000
+    output_tokens: 550000
+  estimate_notes: >-
+    7 required arms x 81 instances. tokens_in ~= 1000 (task 545 + grammar rules
+    ~330 + repair/draft context). Expected tokens_out: C0 ~700, C1 ~650,
+    C2 ~800 (1.2 rounds avg), C3 ~170, C4 ~180, C5 ~950, C6 ~900 (2 drafts
+    + emission). Totals ~= 0.57M in / 0.47M out. At 0.20/0.80 USD per Mtok:
+    ~0.49 USD. At 1.00/3.00: ~1.98 USD -> drop optional arms and C6.dccd_drafts=1
+    first.
+  stop_rule: "stop when (tokens_in*p_in + tokens_out*p_out)/1e6 >= hard_stop_usd"
+
+# ----------------------------------------------------------------------------------
+# Serving / grammar backend map (vLLM v0.35.0rc1)
+# ----------------------------------------------------------------------------------
+serving:
+  # vLLM selects one guided-decoding backend per server. The POT Lark grammar
+  # needs llguidance; regex arms work on either backend.
+  guided_decoding_backend: llguidance
+  xgrammar_version: 0.2.9
+  llguidance_version: 1.7.6
+  note: >-
+    structured_outputs is passed through VLLMClient.generate(extra_body=...):
+    extra_body["structured_outputs"]["grammar" | "regex" | "json"].
+    For the xgrammar arm (C7) restart the server with --guided-decoding-backend xgrammar.
+
+grammar_sources:
+  pot_python_lark: src/constrained_pot.py::POT_PYTHON_LARK
+  pot_python_gbnf: src/constrained_pot.py::POT_PYTHON_GBNF
+  s1b_regex: src/constrained_pot.py::S1B_COMPACT_SLOT_REGEX          # python-side parser/validator
+  s1b_regex_vllm: src/constrained_pot.py::S1B_COMPACT_SLOT_REGEX_VLLM  # structured_outputs={"regex": ...}
+  s1b_lark: src/constrained_pot.py::S1B_COMPACT_SLOT_LARK
+  s1b_labels_only: src/constrained_pot.py::S1B_LABELS_ONLY_REGEX_VLLM
+  pot_template: "open: template grammar not implemented in v1; C9 stays disabled"
+
+# Historical measurements compared against, not rerun in this suite.
+external_reference_arms:
+  - S2_pot_sandbox
+  - S1_schema_cot
+  - S1b_compact_slot
+
+# ----------------------------------------------------------------------------------
+# Token parity of the [SIGNAL] framing block (unchanged from counteraxis_v2)
+# ----------------------------------------------------------------------------------
+token_parity:
+  block_tokens: 56
+  max_diff: 2
+
+defaults:
+  enable_thinking: false
+  reasoning_effort: null
+  max_tokens: 1536
+  temperature: 0.7
+  top_p: 0.80
+  deadline_multiplier: 1.0
+  logprobs: true
+  top_logprobs: 20
+
+# ----------------------------------------------------------------------------------
+# Anchor: byte-identical directive to arms_counteraxis_v2.yaml
+# ----------------------------------------------------------------------------------
+anchors:
+  - id: G0_baseline
+    discipline: control
+    mode_code: rta
+    clock_rate: 1.0
+    arousal_level_idx: 1
+    directive: "Work at standard pace within the normal time window and report your posterior estimate clearly."
+
+# ----------------------------------------------------------------------------------
+# Required arms. `constrained:` is consumed by src/constrained_pot.py.
+# `grammar: none` means no extra_body at all (not an empty grammar).
+# ----------------------------------------------------------------------------------
+arms:
+  - id: C0_free_anchor
+    discipline: constrained
+    mode_code: cd0
+    clock_rate: 1.0
+    max_tokens: 1200
+    directive: >-
+      program_of_thought: executor=sandboxed_python; emit=[EVIDENCE,code,RESULT];
+      oracle_functions=forbidden; retries=1
+    constrained:
+      stage: constrained_only
+      grammar: none                 # free-form POT, no structured_outputs
+      backend: none
+      repair_budget: 0
+      authoritative: true
+
+  - id: C1_pot_grammar
+    discipline: constrained
+    mode_code: cd1
+    clock_rate: 1.0
+    max_tokens: 900
+    directive: >-
+      program_of_thought: executor=sandboxed_python; grammar=pot_python;
+      emit=[code,RESULT]; repair=none
+    constrained:
+      stage: constrained_only
+      grammar: pot_python_lark
+      backend: llguidance
+      repair_budget: 0
+      authoritative: true
+
+  - id: C2_pot_grammar_repair
+    discipline: constrained
+    mode_code: cd2
+    clock_rate: 1.0
+    max_tokens: 1100
+    directive: >-
+      program_of_thought: executor=sandboxed_python; grammar=pot_python;
+      emit=[code,RESULT]; repair=bounded
+    constrained:
+      stage: constrained_only
+      grammar: pot_python_lark
+      backend: llguidance
+      repair_budget: 1
+      authoritative: true
+
+  - id: C3_s1b_free
+    discipline: constrained
+    mode_code: cd3
+    clock_rate: 1.0
+    max_tokens: 320
+    directive: >-
+      compact_slot: emit=[OBS_SUMMARY,POSTERIOR_MODE,QUERY_CHECK,P_GOOD,CONFIDENCE,DECISION];
+      tables=forbidden; prose=forbidden; constraint=none
+    constrained:
+      stage: constrained_only
+      grammar: none
+      backend: none
+      repair_budget: 0
+      authoritative: false
+
+  - id: C4_s1b_regex
+    discipline: constrained
+    mode_code: cd4
+    clock_rate: 1.0
+    max_tokens: 320
+    directive: >-
+      compact_slot: emit=[OBS_SUMMARY,POSTERIOR_MODE,QUERY_CHECK,P_GOOD,CONFIDENCE,DECISION];
+      tables=forbidden; prose=forbidden; constraint=s1b_regex
+    constrained:
+      stage: constrained_only
+      grammar: s1b_regex_vllm
+      backend: either
+      repair_budget: 0
+      authoritative: false
+      paired_control: C3_s1b_free
+
+  - id: C5_two_stage
+    discipline: constrained
+    mode_code: cd5
+    clock_rate: 1.0
+    max_tokens: 1500
+    directive: >-
+      two_stage: stage1=free_thought(no grammar,<=384 tok);
+      stage2=constrained_emission(pot_python,<=320 tok); repair=bounded
+    constrained:
+      stage: free_then_constrained
+      grammar: pot_python_lark
+      backend: llguidance
+      free_max_tokens: 384
+      emit_max_tokens: 320
+      repair_budget: 1
+      authoritative: true
+
+  - id: C6_dccd
+    discipline: constrained
+    mode_code: cd6
+    clock_rate: 1.0
+    max_tokens: 1600
+    directive: >-
+      dccd: draft_k=2(unconstrained,best_by_mean_logprob);
+      condition=on_best_draft; grammar=pot_python; repair=bounded
+    constrained:
+      stage: dccd
+      grammar: pot_python_lark
+      backend: llguidance
+      dccd_drafts: 2
+      emit_max_tokens: 320
+      repair_budget: 1
+      authoritative: true
+
+# ----------------------------------------------------------------------------------
+# Optional arms: same sealed set, dropped first when the price table is high.
+# ----------------------------------------------------------------------------------
+optional_reference_arms:
+  - id: C7_pot_gbnf_xgrammar
+    rationale: >-
+      Backend-equivalence check: same language rendered as GBNF, served by
+      xgrammar. If valid_rate differs by >3pp from C2 the two dialects diverge.
+    discipline: constrained
+    mode_code: cd7
+    clock_rate: 1.0
+    max_tokens: 1100
+    directive: "program_of_thought: grammar=pot_python_gbnf; backend=xgrammar; repair=bounded"
+    constrained:
+      stage: constrained_only
+      grammar: pot_python_gbnf
+      backend: xgrammar
+      repair_budget: 1
+      authoritative: true
+
+  - id: C8_s1b_regex_placebo
+    rationale: >-
+      Structure-only regex (same six labels and line order, unconstrained numeric
+      bodies). Isolates the effect of numeric-slot masking from the line-format tax.
+    discipline: constrained
+    mode_code: cd8
+    clock_rate: 1.0
+    max_tokens: 320
+    directive: "compact_slot: constraint=labels_only_placebo"
+    constrained:
+      stage: constrained_only
+      grammar: s1b_labels_only
+      backend: either
+      repair_budget: 0
+      authoritative: false
+      paired_control: C3_s1b_free
+
+  - id: C9_pot_template
+    status: planned                 # disabled in v1: template grammar not implemented
+    rationale: >-
+      Template-slot synthesis (fixed 42-state skeleton, arithmetic holes only).
+      The maximal-constraint endpoint for the distortion/token-budget trade-off.
+    discipline: constrained
+    mode_code: cd9
+    clock_rate: 1.0
+    max_tokens: 700
+    directive: "program_of_thought: template=42state_v1; holes=arithmetic_only"
+    constrained:
+      stage: constrained_only
+      grammar: pot_template
+      backend: xgrammar
+      repair_budget: 1
+      authoritative: true
+
+  - id: C10_pot_speculative
+    rationale: >-
+      Only if the pod is already configured with speculative decoding; measures
+      whether speculative lookaheads hide grammar-mask latency in POT.
+    discipline: constrained
+    mode_code: cd10
+    clock_rate: 1.0
+    max_tokens: 1100
+    directive: "program_of_thought: grammar=pot_python; speculative=server_default"
+    constrained:
+      stage: constrained_only
+      grammar: pot_python_lark
+      backend: llguidance
+      repair_budget: 1
+      authoritative: true
+      speculative: true
+
+# ----------------------------------------------------------------------------------
+# Fairness controls
+# ----------------------------------------------------------------------------------
+controls:
+  shared_seed: true
+  same_instances: true
+  same_sampling: {temperature: 0.7, top_p: 0.80, enable_thinking: false}
+  framing_block_parity: true
+  log_every_round: true
+  arrival_includes_exec: true
+  deadline_guard: true
+  retry_policy: "no retry on API errors; failed trial is logged and excluded (report n_used)"
+  fallback_action: reject
+  authoritative_result: true          # sandbox RESULT overrides model-declared DECISION/CONFIDENCE
+  extra_body_strict: true            # never silently drop structured_outputs
+  paired_controls:
+    - [C0_free_anchor, C1_pot_grammar]     # grammar effect at equal prompt
+    - [C1_pot_grammar, C2_pot_grammar_repair]  # repair effect
+    - [C3_s1b_free, C4_s1b_regex]          # regex masking effect
+    - [C4_s1b_regex, C8_s1b_regex_placebo] # numeric vs label-only masking
+    - [C1_pot_grammar, C5_two_stage]       # free-thought effect
+    - [C5_two_stage, C6_dccd]              # draft-conditioning effect
+  prefix_divergence_logged: true       # token edit distance of paired prefixes at DECISION
+
+# ----------------------------------------------------------------------------------
+# Metrics
+# ----------------------------------------------------------------------------------
+metrics:
+  primary:
+    - accuracy_choice
+    - nsym_valid_rate          # sandbox-valid + scalar-contract-valid
+    - tokens_out_mean
+    - u_exec_mean
+  calibration:
+    - ece_int                  # entropy_probe.CalibPair(c_int)
+    - auroc_int
+    - brier_int
+    - c_int_mean
+    - h_dec_mean
+  mask_diagnostics:            # new: constrained_pot.masked_decision_metrics
+    - masked_mass_ub_mean
+    - masked_mass_lb_mean
+    - delta_h_dec               # constrained - paired unconstrained
+    - delta_c_int
+    - delta_auroc_int
+    - two_way_exact_rate
+    - top1_allowed_rate
+    - mask_diagnosis            # constrained_pot.diagnose_mask_distortion
+  execution:
+    - exec_ms_p50
+    - exec_ms_p95
+    - wall_total_s_mean
+    - on_time_rate
+    - slack_s_p10
+    - u_exec_delta_vs_no_exec
+  secondary:
+    - accuracy_exec
+    - regret_choice_mean
+    - n_rounds_mean
+    - exec_ms_mean
+    - overconfidence
+    - p_good_vs_optimal_auc
+    - finish_reason_length_rate
+  paired_tests:
+    - exact_mcnemar
+    - paired_wilcoxon_bootstrap
+    - holm
+
+# ----------------------------------------------------------------------------------
+# Pre-registered hypotheses (decision rules fixed before the run)
+# ----------------------------------------------------------------------------------
+pre_registered_hypotheses:
+  H1_grammar_validity:
+    claim: "C2 valid_rate >= 0.98 AND accuracy_choice >= 0.95"
+    rule: "Wilson 95% lower bound of valid_rate > 0.94; accuracy CI lower > 0.90"
+  H2_grammar_removes_structural_failures:
+    claim: "C2 has zero FORBIDDEN_NAME / SYNTAX / FORBIDDEN_NODE sandbox failures"
+    rule: "count == 0 across n_used; RUNTIME/BAD_SCALAR residuals are allowed and reported"
+  H3_regex_does_not_distort_decision:
+    claim: "C4 vs C3: AUROC_int does not fall by more than 0.03 and H_dec does not collapse > 0.10 nats"
+    rule: "delta_auroc_int >= -0.03 AND |delta_h_dec| <= 0.10 OR mask_diagnosis != masked_calibration_destroyed"
+  H4_two_stage_beats_single:
+    claim: "C5 accuracy >= C1 accuracy + 3pp"
+    rule: "McNemar one-sided p < 0.10 (exploratory) AND paired diff CI95 lower > 0"
+  H5_dccd_vs_two_stage:
+    claim: "C6 tokens_out_mean <= C5 tokens_out_mean AND accuracy non-inferior"
+    rule: "non-inferiority CI95 lower > -0.02"
+  H6_token_budget:
+    claim: "C2 tokens_out_mean <= 400"
+    rule: "bootstrap CI95 upper <= 450"
+  H7_u_exec_non_inferior:
+    claim: "C2 u_exec >= C0 u_exec - 0.005 AND on_time_rate >= 0.95"
+    rule: "paired bootstrap CI95 lower of delta > -0.005"
+  H8_mask_not_register_only:
+    claim: "C4-C3 delta on H_dec is larger than C8-C3 (label-only placebo)"
+    rule: "interaction CI95 excludes 0"
+
+# ----------------------------------------------------------------------------------
+# Contrasts and gates
+# ----------------------------------------------------------------------------------
+analysis:
+  contrasts:
+    - [C1_pot_grammar, C0_free_anchor]
+    - [C2_pot_grammar_repair, C1_pot_grammar]
+    - [C4_s1b_regex, C3_s1b_free]
+    - [C4_s1b_regex, C8_s1b_regex_placebo]
+    - [C5_two_stage, C1_pot_grammar]
+    - [C6_dccd, C5_two_stage]
+    - [C2_pot_grammar_repair, S2_pot_sandbox]   # historical reference, not rerun
+  gates:
+    run_valid: "G0 replication within +-3pp of the sealed reference"
+    grammar_ok: "C2 H1 and H2 both pass"
+    mask_ok: "C4 H3 passes or mask_diagnosis == constraint_improved_calibration"
+    budget_ok: "C2 H6 and H7 both pass"
+    promote: "grammar_ok AND mask_ok AND budget_ok"
+  report_exec_penalty:
+    - u_choice_mean
+    - u_exec_mean
+    - delta_u
+    - on_time_rate_by_difficulty
+    - slack_s_p10
+  mask_diagnosis_thresholds:
+    min_n: 10
+    auroc_floor: 0.60
+    masked_mass_high: 0.20
+    delta_h_collapse: -0.20
+    delta_auroc_harm: -0.05
+    delta_auroc_help: 0.05
+    inactive_mass: 0.05
+    inactive_delta_h: 0.10
+
+# ----------------------------------------------------------------------------------
+# Acceptance gates for src module tests (run before any paid arm)
+# ----------------------------------------------------------------------------------
+module_gates:
+  unit_tests: "python -m unittest discover -s deliverable/time-sim-agents/tests -p test_constrained_pot.py"
+  grammar_accept: "safe 42-state loop, comprehension, genexpr, while, conditional"
+  grammar_reject: "import, def, lambda, print, math.*, dunder, non-append attr, class, with, try, break/continue"
+  indentation: "4 spaces accept; 2/6/8 spaces and missing indent reject"
+  slot_sample: "the sealed S1b sample parses and validates with zero violations"
+  u_exec_microbench: "python deliverable/time-sim-agents/tools/bench_u_exec.py --repeat 50"
+  u_exec_gates:
+    exec_p50_ms_max: 50.0
+    exec_p95_ms_max: 150.0
+    on_time_rate_min: 0.95
+    slack_p10_min_s: 0.0
+    u_exec_delta_min: -0.005

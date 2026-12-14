@@ -1,0 +1,3290 @@
+[
+  {
+    "instance_id": "easy_000_s101",
+    "seed": 101,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 25.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_001_s101",
+    "seed": 101,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 26.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_002_s101",
+    "seed": 101,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 27.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_003_s101",
+    "seed": 101,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 26.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_000_s101",
+    "seed": 101,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 28.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 38.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_001_s101",
+    "seed": 101,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 26.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 36.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_002_s101",
+    "seed": 101,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 22.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 37.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_003_s101",
+    "seed": 101,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 22.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 43.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_000_s101",
+    "seed": 101,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 27.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 39.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 58.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_001_s101",
+    "seed": 101,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 29.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 44.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 57.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_002_s101",
+    "seed": 101,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 27.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 44.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 58.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_003_s101",
+    "seed": 101,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 30.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 38.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 53.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_000_s202",
+    "seed": 202,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 25.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_001_s202",
+    "seed": 202,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 24.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_002_s202",
+    "seed": 202,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 25.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_003_s202",
+    "seed": 202,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 28.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_000_s202",
+    "seed": 202,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 22.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 43.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_001_s202",
+    "seed": 202,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 28.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 36.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_002_s202",
+    "seed": 202,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 28.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 41.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_003_s202",
+    "seed": 202,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 26.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 43.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_000_s202",
+    "seed": 202,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 29.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 46.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 51.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_001_s202",
+    "seed": 202,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 29.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 45.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 53.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_002_s202",
+    "seed": 202,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 32.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 39.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 50.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_003_s202",
+    "seed": 202,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 26.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 44.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 58.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_000_s303",
+    "seed": 303,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 27.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_001_s303",
+    "seed": 303,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 27.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_002_s303",
+    "seed": 303,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 24.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "easy_003_s303",
+    "seed": 303,
+    "difficulty": 1,
+    "grid_size": 6,
+    "horizon_sim": 36.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 31.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_000_s303",
+    "seed": 303,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 27.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 36.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_001_s303",
+    "seed": 303,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 24.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 38.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_002_s303",
+    "seed": 303,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 22.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 39.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "medium_003_s303",
+    "seed": 303,
+    "difficulty": 2,
+    "grid_size": 6,
+    "horizon_sim": 48.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "lettuce"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 25.0,
+        "value": 1.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 38.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_000_s303",
+    "seed": 303,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 27.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 40.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 52.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_001_s303",
+    "seed": 303,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 32.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 44.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 50.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_002_s303",
+    "seed": 303,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 30.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 45.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 58.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  },
+  {
+    "instance_id": "hard_003_s303",
+    "seed": 303,
+    "difficulty": 3,
+    "grid_size": 6,
+    "horizon_sim": 60.0,
+    "agent_start": [
+      0,
+      1
+    ],
+    "stations": [
+      {
+        "station_id": "pantry_1",
+        "kind": "pantry",
+        "pos": [
+          0,
+          0
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "board_1",
+        "kind": "board",
+        "pos": [
+          2,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "stove_1",
+        "kind": "stove",
+        "pos": [
+          4,
+          1
+        ],
+        "occupant": null
+      },
+      {
+        "station_id": "serve_1",
+        "kind": "serve",
+        "pos": [
+          5,
+          4
+        ],
+        "occupant": null
+      }
+    ],
+    "objects": [
+      {
+        "obj_id": "lettuce_1",
+        "kind": "lettuce",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_1",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "tomato_1",
+        "kind": "tomato",
+        "loc": "pantry_1",
+        "cut": false
+      },
+      {
+        "obj_id": "patty_2",
+        "kind": "patty",
+        "loc": "pantry_1",
+        "cut": false
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "ord_1",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 27.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_2",
+        "recipe": [
+          "lettuce",
+          "tomato"
+        ],
+        "needs_cut": true,
+        "needs_cook": false,
+        "deadline_sim": 43.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      },
+      {
+        "order_id": "ord_3",
+        "recipe": [
+          "patty"
+        ],
+        "needs_cut": false,
+        "needs_cook": true,
+        "deadline_sim": 51.0,
+        "value": 2.0,
+        "ready_at": 0.0
+      }
+    ],
+    "hazards": [],
+    "canary": false
+  }
+]

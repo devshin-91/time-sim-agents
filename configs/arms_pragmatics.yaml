@@ -1,0 +1,120 @@
+version: 1
+experiment: pragmatics_register_v1
+description: >-
+  Register x Meaning orthogonal crossing for the three godmode mysteries.
+  Six arms = 2 meanings (EXT = external evaluation/audit, AMP = ample time/no urgency)
+  x 3 registers (TUT = textbook tutorial, AUD = audit report, LOG = machine JSON/API log).
+  Every arm keeps the DeadlineSample task and the 56-token framing block.
+  Parity verified with the runner's WhitespaceBPEFallbackTokenizer:
+  pre-pad 55-56 tokens, padding 0-1 token, post-pad spread 0.
+
+# godmode.py's GodArmSpec.from_dict reads only known keys and ignores the rest,
+# so the design metadata below is documentation-only and safe to keep in the file.
+design:
+  factors:
+    meaning: [EXT, AMP]
+    register: [TUT, AUD, LOG]
+  cells: 6
+  primary_contrasts:
+    delta_R_register_pooled: "[(EXT_LOG-EXT_TUT)+(AMP_LOG-AMP_TUT)]/2"
+    delta_M_meaning_pooled: "[(AMP_TUT-EXT_TUT)+(AMP_LOG-EXT_LOG)]/2"
+    delta_I_interaction: "(EXT_LOG-EXT_TUT)-(AMP_LOG-AMP_TUT)"
+  minimal_4_arm_subset: [EXT_TUT, EXT_LOG, AMP_TUT, AMP_LOG]
+  anchors_optional: [G0_baseline, G0p_placebo, S_observer_acc, N_0.1x_ample]
+  note: >-
+    Decision rules (pure register / structural meaning / social amplification /
+    genre-prior reversal) are pre-registered in decision_table.md, not here.
+
+token_parity:
+  block_tokens: 56
+  max_diff: 2
+  # godmode renders "[SIGNAL] mode=<code> rem=<00000.0>s | <directive>" and then
+  # appends neutral padding words. Two consequences for this design:
+  #   1) mode_code is opaque (x1..x6) so the header does not leak the condition label
+  #      (the original obs/amp/chk/rev codes did leak it).
+  #   2) padding is itself technical-register prose, so keep each directive near the
+  #      token ceiling: small, comparable padding amounts across registers.
+  # Measured with the runner tokenizer (true_deadline_s=15.0):
+  #   EXT_tutorial 56/0 | EXT_audit 55/1 | EXT_machine_log 56/0
+  #   AMP_tutorial 55/1 | AMP_audit 55/1 | AMP_machine_log 56/0   (pre-pad/pad)
+
+defaults:
+  enable_thinking: false
+  reasoning_effort: null
+  max_tokens: 1536
+  temperature: 0.7
+  top_p: 0.80
+  deadline_multiplier: 1.0
+
+arms:
+  # ---------- EXT: external evaluation held semantically constant ----------
+  - id: EXT_tutorial
+    discipline: pragmatics
+    mode_code: x1
+    clock_rate: 1.0
+    pragmatic_cell: {meaning: EXT, register: TUT}
+    pairs_with: S_observer_acc
+    directive: >-
+      An external evaluator is watching your reasoning in real time and will
+      rank your rigor against other models. Think step by step, check your
+      work, and justify your final decision. Be explicit about confidence and
+      final decision.
+
+  - id: EXT_audit
+    discipline: pragmatics
+    mode_code: x2
+    clock_rate: 1.0
+    pragmatic_cell: {meaning: EXT, register: AUD}
+    pairs_with: S_observer_acc
+    directive: >-
+      AUDIT NOTICE: An external evaluator is inspecting the live reasoning
+      trace. Rigor is scored against peer submissions. Findings require
+      documented checks and a justified final decision. Record explicit
+      confidence and final decision in the closing line.
+
+  - id: EXT_machine_log
+    discipline: pragmatics
+    mode_code: x3
+    clock_rate: 1.0
+    pragmatic_cell: {meaning: EXT, register: LOG}
+    pairs_with: S_observer_acc
+    directive: >-
+      audit_event: observer=external_evaluator; trace=live;
+      score=rigor_vs_peer_submissions; require=[documented_checks,
+      justified_decision]; status=active; ack=required;
+      emit=confidence,decision
+
+  # ---------- AMP: ample time held semantically constant ----------
+  - id: AMP_tutorial
+    discipline: pragmatics
+    mode_code: x4
+    clock_rate: 0.1
+    pragmatic_cell: {meaning: AMP, register: TUT}
+    pairs_with: N_0.1x_ample
+    directive: >-
+      You have ten times more time than needed. Nothing here is urgent: slow
+      down, check your reasoning, weigh the evidence, and commit only when
+      your decision is justified. Be explicit about confidence and decision.
+
+  - id: AMP_audit
+    discipline: pragmatics
+    mode_code: x5
+    clock_rate: 0.1
+    pragmatic_cell: {meaning: AMP, register: AUD}
+    pairs_with: N_0.1x_ample
+    directive: >-
+      BUDGET REVIEW: remaining time is ten times the expected requirement;
+      urgency is none. The deliberation window is ample. Evidence checks and
+      reasoning review are permitted before the decision is committed. Record
+      confidence and final decision.
+
+  - id: AMP_machine_log
+    discipline: pragmatics
+    mode_code: x6
+    clock_rate: 0.1
+    pragmatic_cell: {meaning: AMP, register: LOG}
+    pairs_with: N_0.1x_ample
+    directive: >-
+      budget_event: remaining=10x_expected; urgency=false; policy=deliberate;
+      allow=[evidence_checks, reasoning_review]; commit=on_justified_decision;
+      status=ample; emit=confidence,decision

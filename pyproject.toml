@@ -1,0 +1,27 @@
+[project]
+name = "time-sim-agents"
+version = "0.1.0"
+description = "Time-dilated simulation vs real-time AI agent experiment framework for single-GPU RunPod vLLM"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "filelock>=3.13",
+    "openai>=1.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+]
+serve = [
+    "vllm==0.10.*",
+    "huggingface_hub",
+    "pandas>=2.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

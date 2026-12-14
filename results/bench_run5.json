@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "warnings": [],
+  "interleaved": true,
+  "before": {
+    "cmd": "python loop/03-perf/bench_two_tier_ab.py --mode baseline --n 81",
+    "warmup_iters": 1,
+    "runs": 5,
+    "median_ms": 5320.8543,
+    "p95_ms": 5380.7112,
+    "iqr_ms": 32.4392,
+    "rel_iqr_pct": 0.61,
+    "ci95_ms": [
+      5258.4089,
+      5393.4581
+    ],
+    "min_ms": 5258.4089,
+    "max_ms": 5393.4581,
+    "deterministic_output": true,
+    "output_sha256": "8c4c4a62f9462f76bfefb9c7f18123eadf6025088c81eb9d033df39e75d72ba3",
+    "output_sample": "CHECKSUM=b7614f35c3372b34659366e0c22edf85d68b8af1ba92d054f5168ade971e8acd APC_ALIGNED=True",
+    "warnings": [],
+    "samples_ms": [
+      5329.7234,
+      5297.2842,
+      5258.4089,
+      5320.8543,
+      5393.4581
+    ]
+  },
+  "after": {
+    "cmd": "python loop/03-perf/bench_two_tier_ab.py --mode optimized --n 81",
+    "warmup_iters": 1,
+    "runs": 5,
+    "median_ms": 1377.4125,
+    "p95_ms": 1406.7798,
+    "iqr_ms": 44.1909,
+    "rel_iqr_pct": 3.21,
+    "ci95_ms": [
+      1336.4987,
+      1410.5034
+    ],
+    "min_ms": 1336.4987,
+    "max_ms": 1410.5034,
+    "deterministic_output": true,
+    "output_sha256": "8c4c4a62f9462f76bfefb9c7f18123eadf6025088c81eb9d033df39e75d72ba3",
+    "output_sample": "CHECKSUM=b7614f35c3372b34659366e0c22edf85d68b8af1ba92d054f5168ade971e8acd APC_ALIGNED=True",
+    "warnings": [],
+    "samples_ms": [
+      1410.5034,
+      1336.4987,
+      1377.4125,
+      1391.8853,
+      1347.6943
+    ]
+  },
+  "parity": {
+    "ok": true,
+    "detail": "exact_sha256_match"
+  },
+  "comparison": {
+    "speedup_x": 3.8629,
+    "speedup_ci95": [
+      3.7786,
+      4.002
+    ],
+    "latency_reduction_pct": 74.11
+  }
+}

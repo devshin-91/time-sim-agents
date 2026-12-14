@@ -1,0 +1,357 @@
+# arms_control_v1.yaml
+# Ablation matrix for the realtime-control stack on DilatedKitchen.
+#
+# Design goals:
+#   1. Separate the SAFETY contribution (shield) from the STRATEGY
+#      contribution (LLM + EDF + async pipelining).
+#   2. Make every arm share the same action table, clocks, seeds and order
+#      streams, so differences are caused by the controller, not by the setup.
+#   3. Include controls that keep the LLM's compute but destroy its
+#      information (ShuffledLLM) or its replanning (FrozenLLM), plus a strong
+#      hand-written baseline (RuleOnly_NoLLM) and an Oracle ceiling.
+#
+# Usage (reference):
+#   python -m time_sim_agents.run --config arms_control_v1.yaml --arm A8_shield
+#
+# NOTE: "expected" fields are hypotheses, not measurements.  They are replaced
+# by the first paired run.
+
+version: 1
+experiment: arms_control_v1
+description: >
+  Fixed-k chunking (A8) vs reflex safety barrier vs event-triggered adaptive
+  chunking vs EDF+async pipelining, with fairness controls for the LLM.
+
+benchmark:
+  env: DilatedKitchen
+  entrypoint: time-sim-agents/src/env.py
+  suite:
+    - easy_004
+    - easy_005
+    - medium_004
+    - medium_005
+    - hard_004
+    - hard_005
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  paired_seeds: true            # same seed/order stream across arms
+  external_clock_speed: 1.0     # never changed by any arm
+  planner_sim_speed: 10.0      # internal model only; never used by the executor
+  action_durations_s:
+    MOVE: 0.5
+    PICK: 0.25
+    PLACE: 0.25
+    CUT: 2.0
+    COOK_START: 0.25
+    COOK_STOP: 0.25
+    ASSEMBLE: 1.0
+    SERVE: 0.5
+    WAIT: 1.0
+  hazards:
+    doneness_after_cook_start_s: 8.0
+    burn_after_cook_start_s: 10.0
+  rewards:
+    serve: 1.0
+    order_expiry: -0.5
+    burn: -1.0
+    time_cost_per_s: -0.001
+
+factors:
+  shield:
+    levels: [off, on]
+    meaning: discrete-time CBF reflex filter + predictive prefix check
+  adaptive_chunk:
+    levels: [off, on]
+    meaning: time-indexed H(t) from hazard distance, latency p95, reserve
+  edf_async:
+    levels: [off, on]
+    meaning: EDF-guided pot pipelining + asynchronous System-2 admission
+
+arms:
+  # --- baseline -----------------------------------------------------------
+  - id: A8
+    role: baseline
+    shield: off
+    adaptive_chunk: off
+    edf_async: off
+    llm: true
+    chunk_steps: 5
+    expected: {u_exec: -0.50, burns: 1, expires: 5}
+    note: >
+      Pilot v2 behavior: fixed 5-step open-loop chunk, single heuristic
+      rollout, no preemption, no pipelining.
+
+  # --- single-factor arms -------------------------------------------------
+  - id: A8_shield
+    role: single_factor
+    shield: on
+    adaptive_chunk: off
+    edf_async: off
+    llm: true
+    chunk_steps: 5
+    expected: {u_exec: -0.33, burns: 0, expires: 5}
+    note: isolates the safety barrier; should remove burns, not fix expiries.
+
+  - id: A8_adaptive
+    role: single_factor
+    shield: off
+    adaptive_chunk: on
+    edf_async: off
+    llm: true
+    expected: {u_exec: -0.40, burns: 0, expires: 4}
+    note: isolates reactivity; shorter chunks near hazards.
+
+  - id: A8_edf_async
+    role: single_factor
+    shield: off
+    adaptive_chunk: off
+    edf_async: on
+    llm: true
+    chunk_steps: 5
+    expected: {u_exec: -0.20, burns: 1, expires: 3}
+    note: >
+      More serves, but without the shield the more aggressive interleaving can
+      still burn; this interaction is the point of the factorial.
+
+  # --- two-factor arms ----------------------------------------------------
+  - id: A8_shield_adaptive
+    role: interaction
+    shield: on
+    adaptive_chunk: on
+    edf_async: off
+    llm: true
+  - id: A8_shield_edf_async
+    role: interaction
+    shield: on
+    adaptive_chunk: off
+    edf_async: on
+    llm: true
+  - id: A8_adaptive_edf_async
+    role: interaction
+    shield: off
+    adaptive_chunk: on
+    edf_async: on
+    llm: true
+
+  # --- full stack ---------------------------------------------------------
+  - id: A9_full
+    role: full
+    shield: on
+    adaptive_chunk: on
+    edf_async: on
+    llm: true
+    expected: {u_exec: 0.50, burns: 0, expires: 2}
+    note: the proposed architecture.
+
+  # --- fairness controls --------------------------------------------------
+  - id: RuleOnly_NoLLM
+    role: control
+    shield: on
+    adaptive_chunk: on
+    edf_async: on
+    llm: false
+    note: >
+      Same reflexes and scheduler, but the strategic decisions (order
+      priority beyond EDF, sacrifice, pot preemption, replan request) are a
+      fixed greedy rule.  If A9_full == RuleOnly_NoLLM, the LLM adds nothing.
+
+  - id: ShuffledLLM
+    role: control
+    shield: on
+    adaptive_chunk: on
+    edf_async: on
+    llm: true
+    llm_input: shuffled_orders
+    note: >
+      Same token and latency cost, but the order list is shuffled before the
+      prompt (and the plan is projected onto the feasible set).  Controls for
+      the cost of thinking without its information.
+
+  - id: FrozenLLM
+    role: control
+    shield: on
+    adaptive_chunk: on
+    edf_async: on
+    llm: true
+    replan: false
+    note: plan once at t=0, never replan; isolates the value of replanning.
+
+  - id: ShadowShield
+    role: control
+    shield: off
+    shadow_shield: on
+    adaptive_chunk: on
+    edf_async: on
+    llm: true
+    note: >
+      Shield runs but never overrides; logs would-be interventions.  Gives the
+      counterfactual burn count and separates necessary from spurious stops.
+
+  - id: Oracle_Clairvoyant
+    role: ceiling
+    shield: on
+    adaptive_chunk: on
+    edf_async: on
+    llm: false
+    clairvoyant: true
+    exhaustive_sim: true
+    note: >
+      Offline exhaustive search with full knowledge of arrivals and deadlines
+      in the 10x simulator.  Upper bound on u_exec per instance; decides
+      whether +0.30 is even feasible before we promise it.
+
+planner:
+  model: Qwen4-35B-A3B-FP8
+  hardware: RTX PRO 6000
+  latency_slo_ms: 700
+  latency_budget:
+    prompt_build_ms: 50
+    llm_ms: 600
+    postprocess_ms: 50
+  token_budget:
+    default: 4096
+    compressed: 1536
+  context_policy:
+    keep: [current_state, committed_prefix, active_orders, pot_timers]
+    drop: [resolved_orders, old_observations_older_than_s: 5.0]
+  epochs: monotonic
+  admission:
+    require_prefix_preservation: true
+    require_barrier_pass: true
+    commit_window_actions: 1
+    max_pending_age_s: 1.0
+
+shield:
+  burn_deadline_s: 10.0
+  doneness_s: 8.0
+  stop_action_s: 0.25
+  margin_s: 0.25
+  trigger_epsilon_s: 0.05
+  timer_source: local_command_clock
+  observed_timer_role: conservative_max_only
+  predictive_prefix_check: true
+  recursive_feasibility_gate: true   # COOK_START admitted only if stop tasks remain EDF-feasible
+  backup: [MOVE_to_pot_if_needed, COOK_STOP]
+  non_maskable: true
+  qp_form:
+    enabled: false                   # discrete action set -> exact enumeration
+    slack_penalty: 100.0
+    decay_gamma: 0.5                  # h(x+) >= (1-gamma) h(x)
+
+chunker:
+  horizon_min_s: 0.5
+  horizon_max_s: 3.0
+  alpha: 0.6
+  reserve_s: 0.20
+  latency_quantile: 0.95
+  hysteresis_s: 0.10
+  min_dwell_actions: 1
+  replan_cooldown_s: 0.5
+  commit_window_actions: 1
+  interrupt_classes:
+    safety: [barrier, burn_imminent, state_mismatch_unsafe]
+    deadline: [order_expiry_risk, pot_ready_overdue]
+    quality: [pot_ready, doneness]
+    plan: [new_plan, budget_exceeded, periodic_refresh]
+  merge_window_s: 0.10
+
+scheduler:
+  policy: EDF_guided_rollout
+  intermediate_deadlines: true
+  pot_capacity: 1
+  pot_occupancy_s: 8.5
+  prep_before_cook_s: 3.25
+  tail_after_cook_start_s: 10.0
+  preempt_pot_policy: value_aware
+  sacrifice_policy: abandon_doomed_earliest
+  rollout:
+    abstraction: event_level
+    beam_width: 4
+    max_expansions: 64
+    wall_budget_ms: 150
+    fallback: pure_EDF
+  async_pipeline:
+    enabled: true
+    planner_threads: 1
+    executor_never_blocks: true
+    plan_queue_depth: 2
+
+metrics:
+  primary: u_exec
+  utility_identity: "serves*1.0 + expiries*(-0.5) + burns*(-1.0) + seconds*(-0.001)"
+  safety:
+    - burn_rate
+    - burns_per_episode
+    - min_stop_timer_s          # must be >= 8.0 for a quality stop
+    - barrier_violations
+    - shield_interventions
+    - shield_spurious_interventions
+  throughput:
+    - serves
+    - orders_expired
+    - orders_abandoned
+    - pot_utilization
+    - agent_utilization
+    - wall_time_s
+  realtime:
+    - replan_latency_p50_ms
+    - replan_latency_p95_ms
+    - replan_latency_p99_ms
+    - slo_violation_rate
+    - stale_mean_s
+    - stale_p95_s
+    - stale_max_s
+    - tokens_per_episode
+  stability:
+    - preemptions_per_episode
+    - plan_switches_per_episode
+    - chunk_length_histogram
+    - trigger_merge_rate
+  attribution:
+    - shadow_would_be_burns
+    - regret_vs_oracle
+
+integrity:
+  execution_clock_must_be_1x: true
+  planner_sim_is_model_only: true
+  assert_in_code: true
+  no_future_order_visibility: true
+  no_env_internal_reads_by_shield: true
+  shield_information_boundary: [local_clock, command_history, pose, observed_pot_state]
+  llm_token_accounting: full          # includes prompt, retries, tool calls
+  same_action_table_all_arms: true
+  same_base_model_all_llm_arms: true
+  report_all_arms: true
+  no_seed_cherry_picking: true
+
+analysis:
+  design: paired_by_seed
+  primary_test: paired_bootstrap
+  bootstrap_samples: 10000
+  alpha: 0.05
+  power_target: 0.8
+  effect_size_target: 0.30
+  variance_estimate_from: pilot_v2_qwen4_pro6000
+  report_per_instance: true
+  report_ci: true
+
+acceptance:
+  full_stack:
+    u_exec_mean_min: 0.30
+    hard_u_exec_min: 0.0
+    burn_rate_max: 0.0
+    slo_violation_rate_max: 0.20
+  shield_only:
+    burn_rate_max: 0.0
+  llm_contribution:
+    full_minus_rule_only_min: 0.10
+    ci_must_exclude_zero: true
+  adaptive_chunk:
+    stale_p95_reduction_min: 0.50
+  edf:
+    expiry_reduction_min: 0.50
+  oracle_gate:
+    require_oracle_u_exec_ge_target: true
+    note: >
+      If the oracle ceiling on an instance is below +0.30, the target is
+      infeasible for that instance; report the ceiling and change the target
+      rather than claiming a win.
