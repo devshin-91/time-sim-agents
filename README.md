@@ -3,6 +3,7 @@
 <p align="left">
   <img src="https://avatars.githubusercontent.com/u/200291788?v=4" alt="Google Antigravity (Gemini)" width="28" height="28" align="absmiddle" />
   <img src="https://img.shields.io/badge/Co--Developed_with-Google_Antigravity_(Gemini)-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Co-Developed with Google Antigravity (Gemini)" />
+  <img src="https://img.shields.io/badge/Interdisciplinary_Design-SubQ_Savant_1.4_Free_(OpenCode)-6E40C9?style=flat-square" alt="Interdisciplinary Design SubQ Savant 1.4 Free" />
   <img src="https://img.shields.io/badge/Human_Lead-devshin--91-24292F?style=flat-square&logo=github&logoColor=white" alt="Human Lead devshin-91" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
 </p>
@@ -12,8 +13,9 @@ An open-source, reproducible benchmark and systems-engineering harness evaluatin
 > **Human Direction & AI-Assisted Engineering Disclosure**
 >
 > This repository is an **AI-assisted engineering portfolio and open-source technical report**, not a peer-reviewed academic submission.
-> - **Human lead:** Problem formulation, research pivots (separating human-like arousal from mechanistic/register effects, prioritizing executed utility `U_exec` over raw speed, adding cross-family / non-synthetic / high-power controls), budget/infrastructure decisions, and scope sign-off.
-> - **AI coding agents:** Primary software implementation, debugging, automated experiment execution scripts, statistical verification tooling, and technical report drafting.
+> - **Human lead (`@devshin-91`):** Problem formulation, research pivots (separating human-like arousal from mechanistic/register effects, prioritizing executed utility `U_exec` over raw speed, adding cross-family / non-synthetic / high-power controls), budget/infrastructure decisions, and scope sign-off.
+> - **AI implementation agent (Google Antigravity / Gemini):** End-to-end Python implementation, cross-platform debugging, RunPod GPU orchestration and watchdog automation, performance optimization, statistical tooling, and report synthesis.
+> - **AI interdisciplinary design advisor (SubQ Savant 1.4 Free via OpenCode):** Literature synthesis and experimental/architectural specs across 15 domain corpora (cognitive science, neuroscience, pragmatics, information theory, mechanistic interpretability, real-time control, OR/POMDP scheduling, constrained decoding, conformal routing, and evaluation awareness).
 > - Every headline figure in [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md) is backed by raw JSON outputs in [results/](results/) and verified offline unit/regression tests.
 
 ---
@@ -106,7 +108,8 @@ This project was built through explicit human-AI collaboration and is **not** so
 | Avatar | Contributor | Role | Concrete Responsibilities |
 | :---: | :--- | :--- | :--- |
 | <img src="https://github.com/devshin-91.png" width="44" height="44" alt="devshin-91" /> | **[@devshin-91](https://github.com/devshin-91)** | **Human Project Lead & Direction** | Problem formulation, research pivots (separating human-like arousal from mechanistic/register effects, prioritizing `U_exec`, cross-family and non-synthetic validation), cloud budget decisions, and final review. |
-| <img src="https://avatars.githubusercontent.com/u/200291788?v=4" width="44" height="44" alt="Google Antigravity (Gemini)" /> | **Google Antigravity (Gemini)** (`@gemini-code-assist`) | **AI Implementation & Automation** | Python harness implementation, cross-platform Windows/WSL2 bug fixes, single-GPU RunPod orchestration scripts, paired statistical analysis tooling, unit/regression tests, and technical report drafting. |
+| <img src="https://avatars.githubusercontent.com/u/200291788?v=4" width="44" height="44" alt="Google Antigravity (Gemini)" /> | **Google Antigravity (Gemini)** (`@gemini-code-assist`) | **AI Implementation & Cloud Automation** | Python harness implementation, cross-platform Windows/WSL2 bug fixes, single-GPU RunPod orchestration scripts, concurrency optimization (`3.86x`), paired statistical tooling, unit/regression tests, and technical report synthesis. |
+| <img src="https://img.shields.io/badge/AI-SubQ_1.4-6E40C9?style=flat-square" height="22" alt="SubQ Savant 1.4 Free" /> | **SubQ Savant 1.4 Free** *(via OpenCode)* | **AI Interdisciplinary Literature & Protocol Advisor** | Deep literature review and protocol blueprints across 15 domain corpora (cognitive science, neuroscience, pragmatics, information theory, mechanistic interpretability, control/robotics, OR/POMDP, constrained decoding, conformal routing, and evaluation awareness). |
 
 ---
 

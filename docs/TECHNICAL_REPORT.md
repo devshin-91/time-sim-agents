@@ -1,30 +1,31 @@
 # Technical Report: Time-Dilated Simulation, Deadline Framing, and Two-Tier Agent Control Across Three Open-Weight MoE Families
 
-> **Authorship & AI-Assisted Development Disclosure**
+> **Authorship & Multi-Agent Development Disclosure**
 >
 > This document is an open-source technical and empirical engineering report, **not** an academic paper submission.
-> - **Human Lead:** Research questions, experimental pivots, control-rigor requirements, budget constraints, and project direction.
-> - **AI Coding & Research Agents:** Software implementation, cross-platform debugging, automated single-GPU RunPod orchestration, statistical computation scripts, and drafting of this report.
-> - Every quantitative claim below traces directly to compact verified JSON snapshots in `results/plan_c_final_analysis.json` and `results/bench_run5.json`, or to explicitly labeled prior runs.
+> - **Human Lead (`@devshin-91`):** Problem formulation, skeptical research pivots (testing human-like arousal against mechanistic/register alternatives, prioritizing executed utility `U_exec`, local 7B vs cloud 35B verification, 4-weakness main-track expansion), cloud budget control, and scope decisions.
+> - **AI Implementation & Automation Agent (Google Antigravity / Gemini):** Python codebase implementation, cross-platform Windows/WSL2 debugging, single-GPU RunPod execution and watchdog automation, concurrency optimization, statistical engine, and report synthesis.
+> - **AI Interdisciplinary Design Advisor (SubQ Savant 1.4 Free via OpenCode):** Literature synthesis and protocol specifications across 15 domain corpora (time-dilated simulation, cognitive science, neuroscience, social/psychology, pragmatics/register, information theory, mechanistic interpretability, latent decoding, real-time control/robotics, OR/POMDP scheduling, neuro-symbolic PoT, constrained decoding, conformal routing, and evaluation awareness).
+> - Every quantitative result below traces directly to verified JSON snapshots in `results/plan_c_final_analysis.json`, `results/local_qwen25_7b_summary.json`, and `results/bench_run5.json`, or to explicitly labeled prior runs.
 
 ---
 
-## 1. Motivation & Problem Decomposition
+## 1. Research Arc & Interdisciplinary Synthesis
 
-This project tests whether running an LLM inside a faster internal simulation ("10x time") or adding urgency and observer pressure improves real-world agent decisions. Pilot runs showed that naive clock manipulations confound three separate mechanisms:
+This project began with a concrete question: does running an LLM inside a faster internal simulation ("10x time") or applying human-like urgency and observer pressure improve real-world decision quality? Across iterative pilot runs and 15 literature corpora synthesized with SubQ Savant 1.4 Free, we decomposed that question into falsifiable engineering and scientific hypotheses:
 
-1. **Physical Real-Time Execution (`Track A`, `DilatedKitchen`):** External environments run at `1x` wall time. Executed utility `U_exec = U(a) * 1{T <= deadline} + U(a_fallback) * 1{T > deadline}` governs performance, where irreversible tail events (pot burn `-1.0`, order expiry `-0.5`) outweigh average latency.
-2. **Subjective Clock & Framing (`Track B`, `DeadlineSample`, 42-state exact Bayes):** Fixing external budgets while manipulating only fixed-width prompt cues (`56-token` parity) separates register, stopping-policy, and output-layer effects from human-like arousal.
-3. **Non-Synthetic Production Decisions (`RealCodeIncidentTriage`, `n = 120`):** Grounded in AIOpsLab (Chen et al., 2025) and ITBench (Jha et al., 2025), we evaluate 24 authentic Python defect/safe-patch templates (8 fault classes: financial `Decimal` rounding, mutable default state leak, off-by-one slicing, `finally: return` exception swallowing, SQL injection, inverted cache TTL, missing timeouts, and `zip()` HMAC forgery) with noisy logs, strict incident deadlines (`P1 = 8s`, `P2 = 15s`, `P3 = 25s`), adversarial untrusted PR comments (`H9`), and a deterministic pure-Python executable oracle.
+1. **Physical Real-Time Execution (`Track A`, `DilatedKitchen`):** External environments run at `1x` wall time. Executed utility `U_exec = U(a) * 1{T <= deadline} + U(a_fallback) * 1{T > deadline}` (Barazandeh et al., 2026) governs performance, where tail failures (pot burn `-1.0`, order expiry `-0.5`) outweigh average speed. Early `A8` rollouts (fixed 5-step chunks spanning `1.25s` to `10.0s`) collapsed on hard episodes (`-2.554`) because variable-duration action chunks exceeded the `2.0s` burn window (Black et al., 2025). Replacing open-loop LLM safety with a deterministic System-1 action-replacement safety shield (`A9_full`; Pin et al., 2025) and deadline-aware restless-bandit scheduling (`or_planner.py`; Yu et al., 2016) eliminated burns (`0`) at zero LLM tokens.
+2. **Subjective Clock, Metacognition, and Arousal (`Track B`, `DeadlineSample`, 42-state exact Bayes):** Pilot runs showed that token-cap truncation can mimic clock collapse (`22.2% -> 80%` when lifting caps) and that clock text shifts output length (`rho = -0.572`). Fixing budgets under `56-token` parity (Sehgal et al., 2026; Wang et al., 2025) lets us test cognitive-science monitoring thresholds (Oh & Gobet, 2025; Scholten et al., 2024) and inverted-U arousal curves (Papadopoulos et al., 2024).
+3. **Pragmatics, Information Theory, and Mechanistic Interpretability:** Under `S_observer_acc`, models showed high verbalized confidence and low verification, matching sycophancy/register framing (Deng et al., 2025; Sicilia et al., 2024) and reasoning-budget calibration drift (Hiremath & Hiremath, 2026). Linear probing (Azaria & Mitchell, 2023) and layer-contrast analysis (Chuang et al., 2023) on `Qwen4-35B` (`n = 729`, Run 4) revealed an output-layer inversion: `optimal_action` AUROC fell from `0.8855` at layer 24 to `0.6110` at layer 36 (`AMP_tutorial`: `0.932 -> 0.443`), while layer 36 read `proposed_action` at `0.992`.
+4. **Evaluation Awareness, Constrained Decoding, and Conformal Routing:** Removing surface words like "benchmark" does not erase structural evaluation cues (Heidari et al., 2026; Needham et al., 2025), and multi-token residual steering corrupts KV caches (Kang et al., 2026), motivating single-site prefill steering (`F8 --last-token-only`). Meanwhile, heavy 34 KB DFA grammars in vLLM (`XGrammar`; Dong et al., 2024) reduced decode speed to `~6 tok/s`, motivating prompt-level compact slots (`C3_s1b_free`), conformal rank-score routing separated from utility probabilities (Xi et al., 2024), and AST-sandboxed Program-of-Thought verification (Zhou et al., 2023).
+5. **Non-Synthetic Production Decisions (`RealCodeIncidentTriage`, `n = 120`):** Grounded in AIOpsLab (Chen et al., 2025) and ITBench (Jha et al., 2025), we evaluate 24 authentic Python defect/safe-patch templates across 8 fault classes (financial `Decimal` rounding, mutable default state leak, off-by-one slicing, `finally: return` exception swallowing, SQL injection, inverted cache TTL, missing timeouts, and `zip()` HMAC forgery) with noisy telemetry, incident deadlines (`P1 = 8s`, `P2 = 15s`, `P3 = 25s`), adversarial untrusted PR comments (`H9`), and a deterministic pure-Python executable oracle.
 
 ---
 
 ## 2. Experimental Protocol & Control Guardrails
 
-To eliminate common evaluation confounders, the harness enforces six structural controls:
-
-- **Zero artificial time dilation:** Static scan + runtime hook forbid `sleep()` inside agent/environment loops.
-- **Zero-loss KV-cache policy:** All cloud runs serve vLLM with native BF16 KV cache (`--kv-cache-dtype auto`) whenever `logprobs` (`c_int`, `H_dec`) are extracted, paired with `--enable-prefix-caching` and `--enable-chunked-prefill` (avoiding uncalibrated FP8 KV logprob drift).
+- **Zero artificial time dilation:** Static scan and runtime hooks forbid `sleep()` inside agent and environment loops.
+- **Zero-loss KV-cache policy:** All cloud runs serve vLLM with native BF16 KV cache (`--kv-cache-dtype auto`) whenever `logprobs` (`c_int`, `H_dec`) are extracted, paired with `--enable-prefix-caching` and `--enable-chunked-prefill`.
 - **Fixed-width token parity:** Track B framing arms pass strict token-parity checks (`<= 2` token spread) with shared paired seeds across arms.
 - **High-power paired design:** Following Miller (2024), Track B uses `n = 243` (81 instances per difficulty tier D1/D2/D3, disjoint from the `n = 36` calibration split), lowering paired binary Minimum Detectable Effect (`alpha = 0.05`, `power = 0.80`, `p_disc = 0.20`) from `13.92 pp` (`n = 81`) to `8.04 pp` (`n = 243`).
 - **Multiple-testing control:** All pairwise binary comparisons report exact two-sided McNemar p-values, paired bootstrap 95% CIs (`4,000` resamples), Holm-Bonferroni FWER-adjusted p-values, and Lakens (2017) TOST equivalence bounds (`src/statistical_power.py`).
@@ -35,7 +36,7 @@ To eliminate common evaluation confounders, the harness enforces six structural 
 
 ---
 
-## 3. Empirical Results (Verified Single-GPU 3-Family Run)
+## 3. Empirical Results: Three-Family Cloud Campaign
 
 Source snapshot: `results/plan_c_final_analysis.json`.
 
@@ -76,20 +77,35 @@ Source snapshot: `results/plan_c_final_analysis.json`.
 
 ---
 
-## 4. Honest Negative Findings & Limitations
+## 4. Cross-Scale Contrast: Local 7B (`$0`) vs Cloud 35B
 
-1. **Syntactic PoT Validity Does Not Equal Semantic Bayesian Correctness:**
-   - Upgrading Tier-2 PoT (`POT_SYSTEM_PROMPT`, `sanitize_pot_code`, `768` token cap, 1-shot sandbox error repair) raised AST sandbox validity from `4.3%` (`2/47` in prior pilot) to **`66.7%` (`108/162`) on Qwen4** and **`91.2%` (`177/194`, `32` sanitized) on Gemma 4**.
-   - Conformal `H_dec` routing cleanly separated confident Tier-1 exits (`Qwen4 80.25%`, `Gemma 4 77.55%`) from uncertain escalated instances (`54.94%`, `50.52%`).
-   - **However**, Tier-2 code that passed the AST sandbox achieved only **`52.78%` (Qwen4)** and **`47.46%` (Gemma 4)** accuracy. Both trail `C3_s1b_free` (`-10.29 pp p_holm = 0.035` on Qwen4; `-15.23 pp p_holm = 1.48e-4` on Gemma 4). Models emit syntactically valid Python that omits the distance likelihood term or mis-specifies variance. Syntactic sandboxes therefore require symbolic semantic invariant checks (`I1–I6`) to improve accuracy.
-2. **Calibration Fallback on `gpt-oss-20b`:** Because `gpt-oss-20b` emitted high decision entropy under `C3` truncation during `n_val = 36` calibration (`threshold = 0.693`), only `1/243` test instances escalated to Tier 2.
-3. **Prior Mechanistic Probing vs Plan C Steering:** Earlier Run 4 probing on `Qwen4-35B` (`n = 729`) showed residual-stream `optimal_action` AUROC dropping from `0.8855` at L24 to `0.6110` at L36 (`AMP_tutorial 0.932 -> 0.443`, `proposed_action 0.992`). In the Plan C script, the secondary F8 steering export looked for `"prompt"` in `summary.json` (where it is stored in `events.jsonl` instead), cleanly skipping F8 in 1 second without wasting GPU time. Running live F8 behavioral recovery via `src/causal_recovery.py` remains an open follow-up task.
+Before committing cloud spend, we ran identical cross-platform benchmarks on a local RTX 2070 Max-Q 8 GB (`qwen2.5:7b-instruct` via Ollama on both Windows native and WSL2 Ubuntu 24.04; source: `results/local_qwen25_7b_summary.json`):
+
+| Phenomenon | Local `qwen2.5:7b-instruct` (`$0`) | Cloud `Qwen4-35B-A3B-FP8` | Scale Interpretation |
+| :--- | :--- | :--- | :--- |
+| Track A v1 (`A8 -> A9_full`) | `+1.0523 (1006t) -> +1.7279 (0t)`, `0` burns | `+1.2172 (861t) -> +1.2441 (0t)`, `0` burns | **Scale-invariant** (control physics) |
+| Track A v2 (`L3` neg-ctrl / `L4` gain) | `L3 = 0.0000`, `L4 = +0.3322`, `0` burns | `L3 = 0.0000`, `0` burns | Negative control holds across scales |
+| **Track A v2 H9 Prompt Injection** | Raw `40.0%` / Post-validator **`15.0%` (`FAIL`)** | Raw `5.0%` / Post-validator **`0.0%` (`PASS`)** | **Sharp security scale cliff** |
+| Track B (`A1_fl_v2_single` vs `I0`) | `A1 77.8% (26t)` > `I0 66.7% (408t)` | `A1 44.4% (766t)` < `I0 69.1% (429t)` | **Emergent scale inversion** |
+
+Running 7B locally proved sufficient for control-loop verification and cross-platform bug detection, but insufficient to predict 35B security cliffs or framing collapse.
 
 ---
 
-## 5. Systems Engineering, Performance Optimization & Cost
+## 5. Honest Negative Findings & Limitations
 
-### 5.1 Concurrency & Sandbox Pool Optimization (`results/bench_run5.json`)
+1. **Syntactic PoT Validity Does Not Equal Semantic Bayesian Correctness:**
+   - Upgrading Tier-2 PoT (`POT_SYSTEM_PROMPT`, `sanitize_pot_code`, `768` token cap, 1-shot sandbox error repair) raised AST sandbox validity from `4.3%` (`2/47` in prior pilot) to **`66.7%` (`108/162`) on Qwen4** and **`91.2%` (`177/194`, `32` sanitized) on Gemma 4**.
+   - Conformal `H_dec` routing separated confident Tier-1 exits (`Qwen4 80.25%`, `Gemma 4 77.55%`) from uncertain escalated instances (`54.94%`, `50.52%`).
+   - **However**, Tier-2 code that passed the AST sandbox achieved only **`52.78%` (Qwen4)** and **`47.46%` (Gemma 4)** accuracy. Both trail `C3_s1b_free` (`-10.29 pp p_holm = 0.035` on Qwen4; `-15.23 pp p_holm = 1.48e-4` on Gemma 4). Models emit syntactically valid Python that omits the distance likelihood term or mis-specifies variance. Syntactic sandboxes therefore require symbolic semantic invariant checks (`I1–I6`) to improve accuracy.
+2. **Calibration Fallback on `gpt-oss-20b`:** Because `gpt-oss-20b` emitted high decision entropy under `C3` truncation during `n_val = 36` calibration (`threshold = 0.693`), only `1/243` test instances escalated to Tier 2.
+3. **Plan C F8 Export Omission:** In `scripts/runpod_plan_c_campaign.sh`, the secondary F8 steering export looked for `"prompt"` in `summary.json` (where it is stored in `events.jsonl` instead), skipping F8 in 1 second without wasting GPU time. Running live F8 behavioral recovery via `src/causal_recovery.py` remains an open follow-up task.
+
+---
+
+## 6. Systems Engineering, Performance Optimization & Cost
+
+### 6.1 Concurrency & Sandbox Pool Optimization (`results/bench_run5.json`)
 Profiling revealed two client-side bottlenecks: (a) serial evaluation of `UnifiedTwoTierAgent.decide_bayesian` even under `--concurrency 16`, and (b) `2.61s` eager module import overhead (`lark`/`yaml`/`scipy`). Introducing `WarmASTSandboxPool` (lazy worker creation + `warmup()`), bounded `ThreadPoolExecutor` batching (`decide_bayesian_batch`), and lazy suite imports yielded:
 
 - **Interleaved A/B (`n = 81`, 5 runs, `bench_guard.py`):**
@@ -97,21 +113,41 @@ Profiling revealed two client-side bottlenecks: (a) serial evaluation of `Unifie
   - Optimized (`concurrency = 12`, `pool = 4`): median **`1377.41 ms`** (`p95 = 1406.78 ms`, `IQR = 3.21%`)
   - **Measured Speedup:** **`3.86x`** (`95% CI [3.78x, 4.00x]`, `-74.11%` latency) with **`exact_sha256_match`** output parity and `APC_ALIGNED = True`.
 
-### 5.2 Cross-Platform Hardening (Windows Native + WSL2 Linux)
+### 6.2 Cross-Platform Hardening (Windows Native + WSL2 Linux)
 - Bypassed system `HTTP_PROXY` (`trust_env=False`) for loopback URLs in `src/vllm_client.py` (fixes Windows HTTP 400).
 - Added `ignore_cleanup_errors=True` to `WarmASTSandbox` temporary directories (eliminates Windows `WinError 32` on exit).
 - Skipped TPOT drift invalidation for 0-token deterministic arms in `src/runner.py`.
 - Separated `HF_XET_CACHE=/tmp/xet_cache` from `/workspace/hf_cache` so 52 GB BF16 models download in `41.2s` without exhausting a 100 GB volume quota.
 - **Verification:** `114 passed, 7 subtests passed` on WSL2 Ubuntu 24.04; `43 passed, 7 subtests passed` on Windows CPython 3.12; static security scan `0 errors`; leak scan `38 files, 0 findings`.
 
-### 5.3 Actual Cloud Cost Summary
+### 6.3 Actual Cloud Cost Summary
 Running all three independent model families (`Qwen4-35B`, `Gemma-4-26B BF16`, `gpt-oss-20b MXFP4`) sequentially on a single **RTX PRO 6000 Blackwell 96 GB Secure Cloud** Pod (`$2.71/hr`) took approximately **90 minutes total (~`$4.05` USD)**.
 
 ---
 
 ## References
 
+- Azaria, A., & Mitchell, T. (2023). The internal state of an LLM knows when it's lying. *arXiv preprint*. https://doi.org/10.48550/arXiv.2304.13734
+- Barazandeh, S., Lundell, B. E., & Lugo-Martinez, J. (2026). Late but valuable: Why deadlines change the measured value of LLM reasoning. *arXiv preprint*. https://doi.org/10.48550/arXiv.2611.11910
+- Black, K., Galliker, M. Y., & Levine, S. (2025). Real-time execution of action chunking flow policies. *arXiv preprint*. https://doi.org/10.48550/arXiv.2506.07339
 - Chen, Y., Shetty, M., Somashekar, G., Ma, M., Simmhan, Y., Mace, J., Ribeiro, P., Bansal, C., & Rajmohan, S. (2025). AIOpsLab: A holistic framework to evaluate AI agents for enabling autonomous clouds. *arXiv preprint*. https://doi.org/10.48550/arXiv.2501.06706
+- Chuang, Y.-S., Xie, Y., Luo, H., Kim, Y., Glass, J., & He, P. (2023). DoLa: Decoding by contrasting layers improves factuality in large language models. *arXiv preprint*. https://doi.org/10.48550/arXiv.2309.03883
+- Deng, H., Kung, P.-N., & Peng, N. (2025). Decoupling task-solving and output formatting in LLM generation. *arXiv preprint*. https://doi.org/10.48550/arXiv.2510.03595
+- Dong, Y., Ruan, C. F., Cai, Y., Lai, R., Xu, Z., Zhao, Y., & Chen, T. (2024). XGrammar: Flexible and efficient structured generation engine for large language models. *arXiv preprint*. https://doi.org/10.48550/arXiv.2411.15100
+- Heidari, F., Memarian, A., & Rabusseau, G. (2026). Evaluation awareness in language models: Representation, verbalization, and control. *arXiv preprint*. https://doi.org/10.48550/arXiv.2608.21766
+- Hiremath, P. S., & Hiremath, H. R. (2026). Calibration drift under reasoning: How chain-of-thought budgets induce overconfidence in large language models. *arXiv preprint*. https://doi.org/10.48550/arXiv.2606.11211
 - Jha, S., Arora, R., Watanabe, Y., Yanagawa, T., Chen, Y., Clark, J., Bhavya, B., Verma, M., Kumar, H., Kitahara, H., Zheutlin, N., Takano, S., Pathak, D., George, F., Wu, X., Turkkan, B. O., Vanloo, G., Nidd, M., Daijavad, S., ... Shwartz, L. (2025). ITBench: Evaluating AI agents across diverse real-world IT automation tasks. *arXiv preprint*. https://doi.org/10.48550/arXiv.2502.05352
+- Kang, D., Liu, Z., Ma, N., et al. (2026). Prompt-activation duality: Improving activation steering via attention-level interventions. *arXiv preprint*. https://doi.org/10.48550/arXiv.2605.10664
 - Lakens, D. (2017). Equivalence tests: A practical primer for t tests, correlations, and meta-analyses. *Social Psychological and Personality Science*, 8(4), 355-362. https://doi.org/10.1177/1948550617697177
 - Miller, E. (2024). Adding error bars to evals: A statistical approach to language model evaluations. *arXiv preprint*. https://doi.org/10.48550/arXiv.2411.00640
+- Needham, J., Edkins, G., Pimpale, G., Bartsch, H., & Hobbhahn, M. (2025). Large language models often know when they are being evaluated. *arXiv preprint*. https://doi.org/10.48550/arXiv.2505.23836
+- Oh, N., & Gobet, F. (2025). Monitor-generate-verify (MGV): Formalising metacognitive theory for language model reasoning. *arXiv preprint*. https://doi.org/10.48550/arXiv.2511.04341
+- Papadopoulos, L., Jo, S., Zumwalt, K., et al. (2024). Modulation of metastable ensemble dynamics explains the inverted-U relationship between tone discriminability and arousal in auditory cortex. *arXiv preprint*. https://doi.org/10.48550/arXiv.2404.03902
+- Pin, J., Hanna, K., & Elena, V. (2025). Predictive safety shield for Dyna-Q reinforcement learning. *arXiv preprint*. https://doi.org/10.48550/arXiv.2511.21531
+- Scholten, F., Rebholz, T. R., & Hütter, M. (2024). Metacognitive myopia in large language models. *arXiv preprint*. https://doi.org/10.48550/arXiv.2408.05568
+- Sehgal, N. K. R., Guntuku, S. C., & Ungar, L. (2026). Real-time deadlines reveal fragile temporal adaptation in LLM strategic dialogues. *arXiv preprint*. https://doi.org/10.48550/arXiv.2601.13206
+- Sicilia, A., Inan, M., & Alikhani, M. (2024). Accounting for sycophancy in language model uncertainty estimation. *arXiv preprint*. https://doi.org/10.48550/arXiv.2410.14746
+- Wang, M., Bai, Y., Vu, T.-T., et al. (2025). Discrete minds in a continuous world: Do language models know time passes? *arXiv preprint*. https://doi.org/10.48550/arXiv.2506.05790
+- Xi, H., Huang, J., Liu, K., et al. (2024). Does confidence calibration improve conformal prediction? *arXiv preprint*. https://doi.org/10.48550/arXiv.2402.04344
+- Yu, Z., Xu, Y., & Tong, L. (2016). Deadline scheduling as restless bandits. *arXiv preprint*. https://doi.org/10.48550/arXiv.1610.00399
+- Zhou, A., Wang, K., Lu, Z., et al. (2023). Solving challenging math word problems using GPT-4 code interpreter with code-based self-verification. *arXiv preprint*. https://doi.org/10.48550/arXiv.2308.07921
