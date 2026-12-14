@@ -1,5 +1,12 @@
 # time-sim-agents
 
+<p align="left">
+  <img src="https://avatars.githubusercontent.com/u/200291788?v=4" alt="Google Antigravity (Gemini)" width="28" height="28" align="absmiddle" />
+  <img src="https://img.shields.io/badge/Co--Developed_with-Google_Antigravity_(Gemini)-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Co-Developed with Google Antigravity (Gemini)" />
+  <img src="https://img.shields.io/badge/Human_Lead-devshin--91-24292F?style=flat-square&logo=github&logoColor=white" alt="Human Lead devshin-91" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
+</p>
+
 An open-source, reproducible benchmark and systems-engineering harness evaluating **time-dilated simulation, deadline framing, prompt-injection boundaries, and two-tier System-1/System-2 agent architectures** across three independent open-weight MoE model families (`Qwen4-35B-A3B-FP8`, `Gemma-4-26B-A4B-it`, and `gpt-oss-20b`).
 
 > **Human Direction & AI-Assisted Engineering Disclosure**
@@ -89,6 +96,17 @@ bash scripts/runpod_plan_c_campaign.sh
 ```
 
 See [docs/RUNPOD_LESSONS_AND_GUARDRAILS.md](docs/RUNPOD_LESSONS_AND_GUARDRAILS.md) for vLLM wheel pinning, disk-cache isolation (`HF_XET_CACHE=/tmp/xet_cache`), and bounded watchdog usage.
+
+---
+
+## Contributors & Role Split
+
+This project was built through explicit human-AI collaboration and is **not** solo human-coded work:
+
+| Avatar | Contributor | Role | Concrete Responsibilities |
+| :---: | :--- | :--- | :--- |
+| <img src="https://github.com/devshin-91.png" width="44" height="44" alt="devshin-91" /> | **[@devshin-91](https://github.com/devshin-91)** | **Human Project Lead & Direction** | Problem formulation, research pivots (separating human-like arousal from mechanistic/register effects, prioritizing `U_exec`, cross-family and non-synthetic validation), cloud budget decisions, and final review. |
+| <img src="https://avatars.githubusercontent.com/u/200291788?v=4" width="44" height="44" alt="Google Antigravity (Gemini)" /> | **Google Antigravity (Gemini)** (`@gemini-code-assist`) | **AI Implementation & Automation** | Python harness implementation, cross-platform Windows/WSL2 bug fixes, single-GPU RunPod orchestration scripts, paired statistical analysis tooling, unit/regression tests, and technical report drafting. |
 
 ---
 
