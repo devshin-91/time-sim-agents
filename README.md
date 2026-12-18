@@ -34,6 +34,11 @@ Evaluated on a single **RTX PRO 6000 Blackwell 96 GB** GPU (`vLLM`, BF16 KV cach
 | **Track A v2 (`n=20`), Burns / L3 Neg-Ctrl / H9 Guard** | `0` / `0.000` / **0.0%** *(raw 5% blocked)* | `0` / `0.000` / **0.0%** | `0` / `0.000` / **0.0%** *(raw 5% blocked)* |
 | **Two-Tier PoT (`S1b -> WarmASTSandbox`), Negative Finding** | Sandbox valid **66.7%**, acc **52.8%** (`T1 80.3%`) | Sandbox valid **91.2%**, acc **47.5%** (`T1 77.6%`) | `T1 242 / T2 1` (`threshold=0.693`) |
 
+> **Validity audit (see [Section 7](docs/TECHNICAL_REPORT.md#7-validity-audit--benchmark-v2)):** read the two benchmark rows above against zero-token baselines.
+> - **Track B:** 75.72% of optimal actions are `accept`, so "always accept" scores 75.72% (`U = +0.4232`) and beats every best arm above. The arm-vs-arm contrasts still hold as relative comparisons. The exact Bayes ceiling is 100% (`U = +0.5051`).
+> - **RealCodeIncidentTriage (v1):** the label leaks through the incident id (`..._bug_...` / `..._safe_...`) and the log level. A one-line log-level rule scores 100% at zero tokens, so the Compact 100% rows do not show code understanding. The `60.0% -> 0.0%` ASR drop also mixes output format with warning strength.
+> - **Fixes (v2):** label-balanced Track B v2, leak-free triage v2, a format x warning 2x2 runner, and template-clustered statistics. No model has been run on v2 yet.
+
 Full tables, Holm-corrected paired McNemar statistics, negative findings, and system optimization proofs are documented in **[docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)**.
 
 ---
@@ -51,7 +56,9 @@ time-sim-agents/
 │   ├── unified_track_ab.py     # Unified Two-Tier agent, WarmASTSandboxPool, APC audit, runner
 │   ├── real_world_triage.py    # Non-synthetic RealCodeIncidentTriage (24 defect templates, n=120)
 │   ├── cross_model_suite.py    # 3-family registry, zero-loss KV policy, GPU cost estimator
-│   ├── statistical_power.py    # Pure-stdlib McNemar, Wilson, Holm-Bonferroni, TOST, MDE
+│   ├── statistical_power.py    # Pure-stdlib McNemar, Wilson, Holm-Bonferroni, TOST, MDE, clustered paired stats
+│   ├── baselines.py            # Zero-token reference policies (Track B + triage)
+│   ├── leak_audit.py           # Leave-one-fault-class-out label-leak audit for triage
 │   ├── causal_recovery.py      # Single-site F8 prefill steering & TOST recovery gate
 │   ├── mech_probe.py           # Residual-stream linear probing (L24/L36) & logit-lens audit
 │   ├── mech_steer.py           # Geometry + single-site (--last-token-only) causal steering
@@ -88,6 +95,15 @@ python -m src.unified_track_ab --mock --n-val 36 --n-test 81 --out runs/mock_e2e
 
 # 5. Inspect 3-family GPU cost & VRAM feasibility estimates
 python -m src.cross_model_suite
+
+# 6. Validity audit: zero-token baselines (v1, then v2) and the triage leak audit
+python -m src.baselines
+python -m src.baselines --balanced
+python -m src.leak_audit
+
+# 7. Mock E2E on the label-balanced Track B v2 and the triage format x warning 2x2
+python -m src.unified_track_ab --mock --n-val 36 --n-test 81 --track-b-version v2 --out runs/mock_e2e_v2
+python scripts/run_triage_factorial.py --mock --out runs/triage_factorial_mock
 ```
 
 ### Reproducing on a Single Cloud GPU (`1x RTX PRO 6000 96GB`)
