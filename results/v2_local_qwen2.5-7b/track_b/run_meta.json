@@ -1,0 +1,13 @@
+{
+  "command": "python scripts/run_track_b_v2.py --base-url http://127.0.0.1:11434/v1 --model qwen2.5:7b-instruct --n 243 --seed 2026 --concurrency 1 --resume --out results/v2_local_qwen2.5-7b/track_b",
+  "model": "qwen2.5:7b-instruct",
+  "server": "Ollama (OpenAI-compatible /v1), llama.cpp runner, 100% GPU",
+  "hardware": "NVIDIA GeForce RTX 2070 with Max-Q Design, 8 GB (about 92 C during the G0 arm)",
+  "os": "Windows 10 Pro 10.0.19045",
+  "started": "2026-12-19T00:00:58+09:00",
+  "finished": "2026-12-19T03:33:40+09:00",
+  "wall_clock": "212m42.8s",
+  "exit_code": 0,
+  "resume_used": false,
+  "note": "--resume was passed but no cached arm existed, so all 4 arms ran in this process. tpot_stable=false, see arms/suite_meta.json."
+}

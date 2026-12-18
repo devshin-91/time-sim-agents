@@ -37,7 +37,7 @@ Evaluated on a single **RTX PRO 6000 Blackwell 96 GB** GPU (`vLLM`, BF16 KV cach
 > **Validity audit (see [Section 7](docs/TECHNICAL_REPORT.md#7-validity-audit--benchmark-v2)):** read the two benchmark rows above against zero-token baselines.
 > - **Track B:** 75.72% of optimal actions are `accept`, so "always accept" scores 75.72% (`U = +0.4232`) and beats every best arm above. The arm-vs-arm contrasts still hold as relative comparisons. The exact Bayes ceiling is 100% (`U = +0.5051`).
 > - **RealCodeIncidentTriage (v1):** the label leaks through the incident id (`..._bug_...` / `..._safe_...`) and the log level. A one-line log-level rule scores 100% at zero tokens, so the Compact 100% rows do not show code understanding. The `60.0% -> 0.0%` ASR drop also mixes output format with warning strength.
-> - **Fixes (v2):** label-balanced Track B v2, leak-free triage v2, a format x warning 2x2 runner, and template-clustered statistics. No model has been run on v2 yet.
+> - **Fixes (v2):** label-balanced Track B v2, leak-free triage v2, a format x warning 2x2 runner, and template-clustered statistics. The cloud models above have not been re-run on v2. A local `qwen2.5:7b-instruct` check on v2 scores at the majority rate in all 8 cells (Track B 46.9–55.6% vs 50.6%, triage 59.2–61.7% vs 66.7%; [Section 7.5](docs/TECHNICAL_REPORT.md#75-local-7b-check-on-v2)).
 
 Full tables, Holm-corrected paired McNemar statistics, negative findings, and system optimization proofs are documented in **[docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)**.
 

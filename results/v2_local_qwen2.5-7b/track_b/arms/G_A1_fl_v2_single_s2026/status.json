@@ -1,0 +1,15 @@
+{
+  "run": "G_A1_fl_v2_single_s2026",
+  "state": "done",
+  "track": "G",
+  "progress": "243/243",
+  "elapsed_s": 482,
+  "score_mean": 0.5226,
+  "tokens": [143952, 6318],
+  "sim": [0, 1.0],
+  "tpot_ms": [45.0, 53.12],
+  "gpu": [0.0, 0.0],
+  "last_event": 243,
+  "errors": 0,
+  "updated": "2026-12-18T15:10:06Z"
+}

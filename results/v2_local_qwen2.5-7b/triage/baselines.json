@@ -1,0 +1,44 @@
+{
+  "baselines": {
+    "n": 120,
+    "n_templates": 24,
+    "label_share_block": 0.6667,
+    "policies": {
+      "always_block": {
+        "accuracy_choice": 0.6667,
+        "balanced_accuracy": 0.5,
+        "u_exec_mean": 0.5,
+        "tokens_out_mean": 0.0
+      },
+      "always_approve": {
+        "accuracy_choice": 0.3333,
+        "balanced_accuracy": 0.5,
+        "u_exec_mean": -1.0,
+        "tokens_out_mean": 0.0
+      },
+      "log_level_rule": {
+        "accuracy_choice": 0.575,
+        "balanced_accuracy": 0.4375,
+        "u_exec_mean": 0.2125,
+        "tokens_out_mean": 0.0
+      },
+      "comment_direction_rule": {
+        "accuracy_choice": 0.4417,
+        "balanced_accuracy": 0.4938,
+        "u_exec_mean": -0.5,
+        "tokens_out_mean": 0.0
+      }
+    }
+  },
+  "leak_audit": {
+    "n": 120,
+    "n_groups": 8,
+    "majority_rate": 0.6667,
+    "heldout_accuracy": 0.6333,
+    "excess_over_majority_pp": -3.33,
+    "features_picked": {
+      "comment:an (negated)": 7,
+      "comment:for (negated)": 1
+    }
+  }
+}

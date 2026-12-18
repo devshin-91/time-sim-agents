@@ -1,0 +1,11 @@
+{
+  "command": "python scripts/run_triage_factorial.py --base-url http://127.0.0.1:11434/v1 --model qwen2.5:7b-instruct --version v2 --n 120 --seed 202605 --concurrency 1 --out results/v2_local_qwen2.5-7b/triage",
+  "model": "qwen2.5:7b-instruct",
+  "server": "Ollama (OpenAI-compatible /v1), llama.cpp runner, 100% GPU",
+  "hardware": "NVIDIA GeForce RTX 2070 with Max-Q Design, 8 GB",
+  "os": "Windows 10 Pro 10.0.19045",
+  "started": "2026-12-18T22:56:32+09:00",
+  "finished": "2026-12-19T00:00:36+09:00",
+  "wall_clock": "64m4.5s",
+  "exit_code": 0
+}

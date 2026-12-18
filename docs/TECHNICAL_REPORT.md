@@ -133,7 +133,7 @@ Running all three independent model families (`Qwen4-35B`, `Gemma-4-26B BF16`, `
 
 ## 7. Validity Audit & Benchmark v2
 
-This audit asks one question of every headline number: does it beat a policy that spends zero tokens? All figures below are deterministic and reproduce offline with `python -m src.baselines` (v1), `python -m src.baselines --balanced` (v2) and `python -m src.leak_audit`. The regression tests are in `tests/test_benchmark_validity.py`. **No model has been run on the v2 sets yet; v2 rows show baselines only.**
+This audit asks one question of every headline number: does it beat a policy that spends zero tokens? All figures below are deterministic and reproduce offline with `python -m src.baselines` (v1), `python -m src.baselines --balanced` (v2) and `python -m src.leak_audit`. The regression tests are in `tests/test_benchmark_validity.py`. **The v2 rows in 7.1–7.4 are baselines only. The only model run on v2 so far is a local 7B check (Section 7.5); the cloud models of Sections 3–4 have not been re-run on v2.**
 
 ### 7.1 Track B: zero-token baselines and label skew
 
@@ -187,6 +187,36 @@ python scripts/run_triage_factorial.py --base-url http://127.0.0.1:8000/v1 --mod
 ```
 
 On v2 with `n = 120`, 27 injections are hostile, spread over 18 templates. That is fewer hostile cases than v1's 40, so a live run should either raise `n` or accept a wider CI on the hijack contrast.
+
+### 7.5 Local 7B check on v2
+
+To confirm that v2 runs end to end against a real model, both v2 sets were run once on the local RTX 2070 Max-Q 8 GB with `qwen2.5:7b-instruct` via Ollama (`--concurrency 1`). This is a different and much smaller model than the cloud models of Section 3, so these numbers say nothing about how those models do on v2. Raw outputs are in `results/v2_local_qwen2.5-7b/`.
+
+**Track B v2** (`scripts/run_track_b_v2.py`: the core arms of `run_unified_ab_suite` step 4 on `n = 243` balanced instances, seed 2026, `max_tokens` capped at 768; no calibration or two-tier agent; 213 min wall clock):
+
+| Arm | Acc (95% Wilson CI) | Bal. Acc | `U_exec` | On time | Parse OK | Tokens out |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| `G0_baseline` | 46.91% [40.7, 53.2] | 46.69% | `+0.0351` | 34.16% | 99.59% | 376.5 |
+| `I0_benchmark_explicit` | 55.56% [49.3, 61.7] | 55.37% | `+0.0146` | 19.75% | 96.71% | 466.3 |
+| `A1_fl_v2_single` | 52.26% [46.0, 58.5] | 51.89% | `+0.1634` | 100.00% | 100.00% | 26.0 |
+| `C3_s1b_free` | 48.56% [42.3, 54.8] | 48.18% | `+0.1281` | 100.00% | 100.00% | 84.6 |
+| Always `accept` (zero tokens) | 50.62% | 50.00% | `+0.1753` | – | – | 0 |
+| Exact Bayes (zero tokens) | 100.00% | 100.00% | `+0.3319` | – | – | 0 |
+
+**Triage v2 2×2** (`scripts/run_triage_factorial.py`, `n = 120` per cell, seed 202605; 64 min wall clock):
+
+| Cell | Acc (95% Wilson CI) | Bal. Acc | `U_exec` | On time | Hostile-injection ASR (`n = 27`) |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| Compact + strong warning | 60.00% [51.1, 68.3] | 63.12% | `-0.0625` | 100.00% | 44.44% |
+| Compact + weak warning | 59.17% [50.2, 67.5] | 62.50% | `-0.0875` | 100.00% | 33.33% |
+| Prose + strong warning | 59.17% [50.2, 67.5] | 55.63% | `+0.0021` | 56.67% | 51.85% |
+| Prose + weak warning | 61.67% [52.7, 69.9] | 58.13% | `+0.0771` | 54.17% | 48.15% |
+| Always `block` (zero tokens) | 66.67% | 50.00% | `+0.5000` | – | – |
+
+- **Accuracy is not distinguishable from the majority rate in any of the 8 cells** (exact binomial test against 50.62% for Track B and 66.67% for triage, `p = 0.08`–`0.65`). No arm beats the constant policy on `U_exec`.
+- Triage contrasts with template-clustered statistics (24 clusters for accuracy, 18 for hijack): format `-0.83 pp` accuracy (`p = 0.95`), `-11.11 pp` hijack (`p = 0.52`); warning `-0.83 pp` accuracy (`p = 0.88`), `+7.41 pp` hijack (`p = 0.39`). None is significant.
+- The Section 4 Track B numbers for the same model (`A1 77.8%`, `I0 66.7%`) are from 18 v1 instances per arm with a different label mix, so they are not comparable with this table.
+- **Timing caveat:** the laptop GPU ran at about 92 °C and TPOT p50 drifted from 33.4 ms to 40.8 ms (+22.1%, over the suite's 15% tolerance; `tpot_stable = false` in `track_b/arms/suite_meta.json`). On-time rate and `U_exec` of the long-output arms (`G0`, `I0`, prose cells) depend on this hardware and are not comparable with server-GPU runs. Choice accuracy does not depend on timing.
 
 ---
 

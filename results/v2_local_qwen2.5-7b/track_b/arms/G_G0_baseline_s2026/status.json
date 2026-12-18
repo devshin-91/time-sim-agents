@@ -1,0 +1,15 @@
+{
+  "run": "G_G0_baseline_s2026",
+  "state": "done",
+  "track": "G",
+  "progress": "243/243",
+  "elapsed_s": 4961,
+  "score_mean": 0.4691,
+  "tokens": [114423, 91478],
+  "sim": [0, 1.0],
+  "tpot_ms": [50.91, 55.68],
+  "gpu": [0.0, 0.0],
+  "last_event": 243,
+  "errors": 0,
+  "updated": "2026-12-18T18:33:33Z"
+}
