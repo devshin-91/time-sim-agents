@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.baselines import balanced_accuracy, track_b_baselines
 from src.conformal_router import FixedPrefixRisk, InternalLogprobScore, Tier1Signals
 from src.deadline_sample import DeadlineSampleInstance, solve_bayes_optimal
 from src.entropy_probe import extract_decision_logprob_stats, parse_token_logprobs
@@ -52,7 +53,7 @@ from src.neurosym_agents import (
     quality_h,
 )
 from src.realtime_control import EDFScheduler, SafetyBarrier
-from src.statistical_power import generate_high_power_track_b_instances
+from src.statistical_power import generate_balanced_track_b_instances, generate_high_power_track_b_instances
 from src.vllm_client import LLMClient, MockLLMClient, VLLMClient
 
 
@@ -66,6 +67,7 @@ class CanonicalMetricRecord:
     u_exec_mean: float
     score_mean: float
     accuracy_choice: float | None = None
+    balanced_accuracy_choice: float | None = None
     regret_choice_mean: float | None = None
     parse_ok_rate: float | None = None
     on_time_rate: float | None = None
@@ -132,6 +134,9 @@ def normalize_track_b_record(summary: dict[str, Any], *, platform_os: str = "") 
         u_exec_mean=round(float(summary.get("u_exec_mean", 0.0)), 4),
         score_mean=round(acc, 4),
         accuracy_choice=round(acc, 4),
+        balanced_accuracy_choice=(
+            round(float(summary["balanced_accuracy_choice"]), 4) if "balanced_accuracy_choice" in summary else None
+        ),
         regret_choice_mean=round(float(summary.get("regret_choice_mean", 0.0)), 4),
         parse_ok_rate=round(float(parse_ok), 4),
         on_time_rate=round(float(on_time), 4),
@@ -597,6 +602,7 @@ def run_unified_ab_suite(
     pot_max_attempts: int = 2,
     seed: int = 2026,
     resume: bool = True,
+    track_b_version: str = "v1",
 ) -> dict[str, Any]:
     """Run the full Option A unified Track A + Track B + Two-Tier benchmark suite."""
     from src.dk_v2_llm_verify import run_dk_v2_verification
@@ -650,7 +656,12 @@ def run_unified_ab_suite(
     # 3. Track B Validation Calibration (n_val -> FixedPrefixRisk.calibrate)
     val_insts = _load_instances_file(ROOT / "instances" / "deadline_sample_val.json", limit=n_val)
     base_test_insts = _load_instances_file(ROOT / "instances" / "deadline_sample_test.json")
-    if n_test <= len(base_test_insts):
+    if track_b_version == "v2":
+        # Label-balanced Track B (accept:reject = 50:50 per tier); see generate_balanced_track_b_instances.
+        test_insts = generate_balanced_track_b_instances(n_test)
+    elif track_b_version != "v1":
+        raise ValueError(f"track_b_version must be 'v1' or 'v2', got {track_b_version!r}")
+    elif n_test <= len(base_test_insts):
         test_insts = base_test_insts[:n_test]
     else:
         test_insts = generate_high_power_track_b_instances(n_test)
@@ -743,6 +754,9 @@ def run_unified_ab_suite(
         u_exec_mean=round(sum(r.u_exec for r in two_tier_rows) / n_tt, 4),
         score_mean=round(sum(1 for r in two_tier_rows if r.accurate_choice) / n_tt, 4),
         accuracy_choice=round(sum(1 for r in two_tier_rows if r.accurate_choice) / n_tt, 4),
+        balanced_accuracy_choice=round(
+            balanced_accuracy([(r.optimal_action if r.accurate_choice else ("reject" if r.optimal_action == "accept" else "accept")) for r in two_tier_rows], [r.optimal_action for r in two_tier_rows]), 4
+        ),
         regret_choice_mean=round(sum(r.regret_choice for r in two_tier_rows) / n_tt, 4),
         parse_ok_rate=1.0,
         on_time_rate=round(sum(1 for r in two_tier_rows if r.on_time) / n_tt, 4),
@@ -756,6 +770,8 @@ def run_unified_ab_suite(
 
     summary = {
         "platform_audit": audit,
+        "track_b_version": track_b_version,
+        "track_b_baselines": track_b_baselines(test_insts),
         "elapsed_s": round(time.monotonic() - t0, 2),
         "calibration": {"threshold": threshold, "method": cal_method, "n_val": len(v_scores), "est_tok_s": round(est_rate, 1)},
         "two_tier_diagnostics": {
@@ -799,6 +815,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pot-max-attempts", type=int, default=2)
     p.add_argument("--seed", type=int, default=2026)
     p.add_argument("--no-resume", action="store_true")
+    p.add_argument("--track-b-version", choices=("v1", "v2"), default="v1",
+                   help="v1 = original instances (label-skewed); v2 = label-balanced 50:50 per tier")
     p.add_argument("--out", required=True)
     args = p.parse_args(argv)
 
@@ -819,6 +837,7 @@ def main(argv: list[str] | None = None) -> int:
             pot_max_attempts=args.pot_max_attempts,
             seed=args.seed,
             resume=not args.no_resume,
+            track_b_version=args.track_b_version,
         )
     finally:
         if hasattr(llm, "close"):
