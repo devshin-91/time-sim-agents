@@ -1,0 +1,15 @@
+{
+  "run": "G_C3_s1b_free_s2026",
+  "state": "done",
+  "track": "G",
+  "progress": "243/243",
+  "elapsed_s": 1144,
+  "score_mean": 0.4856,
+  "tokens": [152574, 20560],
+  "sim": [0, 1.0],
+  "tpot_ms": [50.07, 57.93],
+  "gpu": [0.0, 0.0],
+  "last_event": 243,
+  "errors": 0,
+  "updated": "2026-12-18T15:29:10Z"
+}

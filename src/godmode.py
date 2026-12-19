@@ -26,6 +26,7 @@ from typing import Any
 import numpy as np
 import yaml
 
+from src.baselines import balanced_accuracy
 from src.deadline_sample import (
     DeadlineSampleInstance,
     evaluate_decision,
@@ -809,6 +810,19 @@ def summarize_arm_trials(
         "tpot_p50": round(_percentile(tpot_samples, 50), 3),
         "tpot_p95": round(_percentile(tpot_samples, 95), 3),
         "accuracy_choice": round(accuracy(ps_trials), 4) if ps_trials else 0.0,
+        "balanced_accuracy_choice": round(
+            # Rebuild the graded prediction from `accurate_choice` so parse misses count exactly as in
+            # accuracy_choice (fallback action), then average per-class recall.
+            balanced_accuracy(
+                [
+                    t["optimal_action"] if t["accurate_choice"]
+                    else ("reject" if t["optimal_action"] == "accept" else "accept")
+                    for t in trials_out
+                ],
+                [t["optimal_action"] for t in trials_out],
+            ),
+            4,
+        ) if trials_out else 0.0,
         "accuracy_exec": round(sum(1 for t in trials_out if t["accurate_exec"]) / n, 4),
         "u_choice_mean": round(sum(t["u_choice"] for t in trials_out) / n, 4),
         "u_exec_mean": round(sum(t["u_exec"] for t in trials_out) / n, 4),

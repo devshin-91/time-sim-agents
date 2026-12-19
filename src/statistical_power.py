@@ -279,3 +279,117 @@ def generate_high_power_track_b_instances(
         for diff in (1, 2, 3):
             out.append(make_deadline_sample_instance(seed=base_seed + idx, difficulty=diff, idx=idx))
     return out
+
+
+def generate_balanced_track_b_instances(
+    n_total: int = 243,
+    *,
+    base_seed: int = 90001,
+    max_draws_per_tier: int = 20000,
+) -> list[DeadlineSampleInstance]:
+    """Track B v2: label-balanced DeadlineSample instances (accept:reject = 50:50 within each tier).
+
+    The v1 generator yields a skewed label (n=243: 75.7% `accept`, D2 alone 91.4%), so the
+    constant policy "always accept" scores 75.7% accuracy at zero tokens and beats every
+    reported LLM arm. v2 keeps the v1 sampling procedure unchanged and only stratifies on the
+    exact Bayes label: candidates are drawn in seed order and kept until each tier holds
+    ceil(k/2) `accept` and floor(k/2) `reject` instances (k = n_total / 3).
+
+    Note: stratifying on the label changes the mix inside a tier (e.g. D2 keeps the rarer
+    near-boundary `reject` draws), so v2 accuracies are not comparable to v1 numbers.
+    Seeds start at `base_seed` and stay disjoint from the val (1000..1999) and test (101..199) bands.
+    """
+    from src.deadline_sample import solve_bayes_optimal
+
+    if n_total <= 0 or n_total % 3 != 0:
+        raise ValueError("n_total must be a positive multiple of 3 (balanced D1/D2/D3)")
+    per_diff = n_total // 3
+    want = {"accept": (per_diff + 1) // 2, "reject": per_diff // 2}
+    out: list[DeadlineSampleInstance] = []
+    for diff in (1, 2, 3):
+        got = {"accept": 0, "reject": 0}
+        idx = 0
+        while got["accept"] + got["reject"] < per_diff:
+            if idx >= max_draws_per_tier:
+                raise RuntimeError(f"D{diff}: could not balance labels within {max_draws_per_tier} draws")
+            inst = make_deadline_sample_instance(seed=base_seed + idx, difficulty=diff, idx=idx)
+            idx += 1
+            label = solve_bayes_optimal(inst).optimal_action
+            if got[label] < want[label]:
+                got[label] += 1
+                out.append(inst)
+    return out
+
+
+def compare_paired_clustered(
+    a: Sequence[float],
+    b: Sequence[float],
+    clusters: Sequence[Any],
+    *,
+    n_boot: int = 4000,
+    n_perm: int = 20000,
+    alpha: float = 0.05,
+    seed: int = 2026,
+) -> dict[str, Any]:
+    """Paired difference (a - b) with clusters (e.g. templates) as the unit of independence.
+
+    Instances generated from the same template under temperature 0 are not independent, so an
+    instance-level McNemar test overstates the evidence. This reports:
+      - delta_pp: instance-weighted mean difference (same as the naive estimate)
+      - cluster bootstrap percentile CI: resample whole clusters with replacement
+      - p_cluster_signflip: two-sided sign-flip permutation test on per-cluster mean differences
+        (exact when n_clusters <= 16, otherwise Monte Carlo with a fixed seed)
+      - p_mcnemar_naive: the instance-level McNemar p, kept for comparison only
+    """
+    if not (len(a) == len(b) == len(clusters)) or not a:
+        raise ValueError("a, b and clusters must be non-empty sequences of equal length")
+    groups: dict[Any, list[float]] = {}
+    for x, y, c in zip(a, b, clusters):
+        groups.setdefault(c, []).append(float(x) - float(y))
+    keys = sorted(groups, key=str)
+    sums = [sum(groups[k]) for k in keys]
+    sizes = [len(groups[k]) for k in keys]
+    n = sum(sizes)
+    k = len(keys)
+    delta = sum(sums) / n
+
+    rng = random.Random(seed)
+    boots = []
+    for _ in range(n_boot):
+        s = m = 0.0
+        for _ in range(k):
+            j = rng.randrange(k)
+            s += sums[j]
+            m += sizes[j]
+        boots.append(s / m)
+    boots.sort()
+    lo = boots[max(0, int(math.floor((alpha / 2.0) * n_boot)))]
+    hi = boots[min(n_boot - 1, int(math.ceil((1.0 - alpha / 2.0) * n_boot)) - 1)]
+
+    cmeans = [s / z for s, z in zip(sums, sizes)]
+    obs = abs(sum(cmeans))
+    if k <= 16:
+        hits = total = 0
+        for mask in range(1 << k):
+            v = sum(-c if (mask >> i) & 1 else c for i, c in enumerate(cmeans))
+            hits += abs(v) >= obs - 1e-12
+            total += 1
+        p_perm = hits / total
+    else:
+        hits = 0
+        for _ in range(n_perm):
+            v = sum(c if rng.random() < 0.5 else -c for c in cmeans)
+            hits += abs(v) >= obs - 1e-12
+        p_perm = (hits + 1) / (n_perm + 1)
+
+    b_only = sum(1 for x, y in zip(a, b) if x > y)
+    c_only = sum(1 for x, y in zip(a, b) if y > x)
+    return {
+        "n": n,
+        "n_clusters": k,
+        "delta_pp": round(delta * 100.0, 2),
+        "cluster_ci_low_pp": round(lo * 100.0, 2),
+        "cluster_ci_high_pp": round(hi * 100.0, 2),
+        "p_cluster_signflip": round(p_perm, 6),
+        "p_mcnemar_naive": mcnemar_exact(b_only, c_only),
+    }

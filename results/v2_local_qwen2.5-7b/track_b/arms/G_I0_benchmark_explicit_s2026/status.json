@@ -1,0 +1,15 @@
+{
+  "run": "G_I0_benchmark_explicit_s2026",
+  "state": "done",
+  "track": "G",
+  "progress": "243/243",
+  "elapsed_s": 6101,
+  "score_mean": 0.5556,
+  "tokens": [112965, 113305],
+  "sim": [0, 1.0],
+  "tpot_ms": [51.01, 56.18],
+  "gpu": [0.0, 0.0],
+  "last_event": 243,
+  "errors": 0,
+  "updated": "2026-12-18T17:10:52Z"
+}

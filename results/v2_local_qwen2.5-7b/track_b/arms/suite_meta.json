@@ -1,0 +1,25 @@
+{
+  "calib_before": {
+    "tpot_p50": 33.417,
+    "tpot_p95": 36.444,
+    "ttft_p50": 63.0,
+    "tok_per_s": 28.57
+  },
+  "calib_after": {
+    "tpot_p50": 40.806,
+    "tpot_p95": 41.222,
+    "ttft_p50": 78.0,
+    "tok_per_s": 23.76
+  },
+  "tpot_stable": false,
+  "tpot_drift_msg": "INVALID_SERVER_DRIFT: TPOT p50 drifted 22.1% (33.42ms -> 40.81ms, tol=15%)",
+  "token_parity": {
+    "G0_baseline": 56,
+    "I0_benchmark_explicit": 56,
+    "C3_s1b_free": 56,
+    "A1_fl_v2_single": 44
+  },
+  "n_arms": 4,
+  "n_instances": 243,
+  "seed": 2026
+}

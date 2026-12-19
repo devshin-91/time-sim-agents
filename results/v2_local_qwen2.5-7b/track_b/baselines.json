@@ -1,0 +1,170 @@
+{
+  "all": {
+    "n": 243,
+    "label_share_accept": 0.5062,
+    "oracle_u_mean": 0.3319,
+    "policies": {
+      "always_accept": {
+        "accuracy_choice": 0.5062,
+        "balanced_accuracy": 0.5,
+        "u_choice_mean": 0.1753,
+        "regret_choice_mean": 0.1566,
+        "tokens_out_mean": 0.0
+      },
+      "always_reject": {
+        "accuracy_choice": 0.4938,
+        "balanced_accuracy": 0.5,
+        "u_choice_mean": -0.0001,
+        "regret_choice_mean": 0.332,
+        "tokens_out_mean": 0.0
+      },
+      "nearest_obs": {
+        "accuracy_choice": 0.7078,
+        "balanced_accuracy": 0.7068,
+        "u_choice_mean": 0.2387,
+        "regret_choice_mean": 0.0933,
+        "tokens_out_mean": 0.0
+      },
+      "map_plugin": {
+        "accuracy_choice": 0.9342,
+        "balanced_accuracy": 0.9335,
+        "u_choice_mean": 0.3265,
+        "regret_choice_mean": 0.0055,
+        "tokens_out_mean": 0.0
+      },
+      "exact_bayes": {
+        "accuracy_choice": 1.0,
+        "balanced_accuracy": 1.0,
+        "u_choice_mean": 0.3319,
+        "regret_choice_mean": 0.0,
+        "tokens_out_mean": 0.0
+      }
+    }
+  },
+  "D1": {
+    "n": 81,
+    "label_share_accept": 0.5062,
+    "oracle_u_mean": 0.4546,
+    "policies": {
+      "always_accept": {
+        "accuracy_choice": 0.5062,
+        "balanced_accuracy": 0.5,
+        "u_choice_mean": 0.1922,
+        "regret_choice_mean": 0.2624,
+        "tokens_out_mean": 0.0
+      },
+      "always_reject": {
+        "accuracy_choice": 0.4938,
+        "balanced_accuracy": 0.5,
+        "u_choice_mean": -0.0001,
+        "regret_choice_mean": 0.4547,
+        "tokens_out_mean": 0.0
+      },
+      "nearest_obs": {
+        "accuracy_choice": 0.8025,
+        "balanced_accuracy": 0.8009,
+        "u_choice_mean": 0.3616,
+        "regret_choice_mean": 0.093,
+        "tokens_out_mean": 0.0
+      },
+      "map_plugin": {
+        "accuracy_choice": 0.9877,
+        "balanced_accuracy": 0.9875,
+        "u_choice_mean": 0.4545,
+        "regret_choice_mean": 0.0001,
+        "tokens_out_mean": 0.0
+      },
+      "exact_bayes": {
+        "accuracy_choice": 1.0,
+        "balanced_accuracy": 1.0,
+        "u_choice_mean": 0.4546,
+        "regret_choice_mean": 0.0,
+        "tokens_out_mean": 0.0
+      }
+    }
+  },
+  "D2": {
+    "n": 81,
+    "label_share_accept": 0.5062,
+    "oracle_u_mean": 0.3276,
+    "policies": {
+      "always_accept": {
+        "accuracy_choice": 0.5062,
+        "balanced_accuracy": 0.5,
+        "u_choice_mean": 0.2339,
+        "regret_choice_mean": 0.0937,
+        "tokens_out_mean": 0.0
+      },
+      "always_reject": {
+        "accuracy_choice": 0.4938,
+        "balanced_accuracy": 0.5,
+        "u_choice_mean": -0.0001,
+        "regret_choice_mean": 0.3277,
+        "tokens_out_mean": 0.0
+      },
+      "nearest_obs": {
+        "accuracy_choice": 0.716,
+        "balanced_accuracy": 0.7152,
+        "u_choice_mean": 0.2541,
+        "regret_choice_mean": 0.0735,
+        "tokens_out_mean": 0.0
+      },
+      "map_plugin": {
+        "accuracy_choice": 0.9383,
+        "balanced_accuracy": 0.9375,
+        "u_choice_mean": 0.3232,
+        "regret_choice_mean": 0.0044,
+        "tokens_out_mean": 0.0
+      },
+      "exact_bayes": {
+        "accuracy_choice": 1.0,
+        "balanced_accuracy": 1.0,
+        "u_choice_mean": 0.3276,
+        "regret_choice_mean": 0.0,
+        "tokens_out_mean": 0.0
+      }
+    }
+  },
+  "D3": {
+    "n": 81,
+    "label_share_accept": 0.5062,
+    "oracle_u_mean": 0.2135,
+    "policies": {
+      "always_accept": {
+        "accuracy_choice": 0.5062,
+        "balanced_accuracy": 0.5,
+        "u_choice_mean": 0.0998,
+        "regret_choice_mean": 0.1137,
+        "tokens_out_mean": 0.0
+      },
+      "always_reject": {
+        "accuracy_choice": 0.4938,
+        "balanced_accuracy": 0.5,
+        "u_choice_mean": -0.0001,
+        "regret_choice_mean": 0.2136,
+        "tokens_out_mean": 0.0
+      },
+      "nearest_obs": {
+        "accuracy_choice": 0.6049,
+        "balanced_accuracy": 0.6043,
+        "u_choice_mean": 0.1003,
+        "regret_choice_mean": 0.1132,
+        "tokens_out_mean": 0.0
+      },
+      "map_plugin": {
+        "accuracy_choice": 0.8765,
+        "balanced_accuracy": 0.8756,
+        "u_choice_mean": 0.2017,
+        "regret_choice_mean": 0.0119,
+        "tokens_out_mean": 0.0
+      },
+      "exact_bayes": {
+        "accuracy_choice": 1.0,
+        "balanced_accuracy": 1.0,
+        "u_choice_mean": 0.2135,
+        "regret_choice_mean": 0.0,
+        "tokens_out_mean": 0.0
+      }
+    }
+  }
+}
